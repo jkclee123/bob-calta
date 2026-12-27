@@ -130,6 +130,12 @@
   background: var(--bg-secondary);
 }
 
+.simulator-loading {
+  padding: 2rem 0;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
 .program-reading {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -386,6 +392,11 @@ body:has(.reading-image-dialog[open]) {
 
   .program-title {
     font-size: 1.6rem;
+  }
+
+  .tab-button {
+    padding-inline: 2px;
+    font-size: 0.875rem;
   }
 }
 

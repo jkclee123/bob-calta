@@ -9,6 +9,9 @@
     {
       "code": "Lbl 0:Norm 2:0→X:?→X:Fix 0:X=0⇒Goto 2:(X<4)+(X>8)+(X≠Rnd(X⇒Goto 0:",
       "bytes": 45,
+      "prompts": {
+        "X": "輸入 4 至 8 選擇新一局的位數。已有進度時，輸入 0 可繼續。"
+      },
       "comment": "開始菜單 - 繼續遊戲或設定新遊戲密碼長度"
     },
     {
@@ -29,11 +32,17 @@
     {
       "code": "Lbl 5:Norm 2:0→Y:?→Y:Y<0⇒Goto 0:Y≥₁₀^(C⇒Goto 5:",
       "bytes": 29,
+      "prompts": {
+        "Y": "輸入猜測的數字。輸入 −1 可回到選單。"
+      },
       "comment": "輸入猜測"
     },
     {
       "code": "If Y=∑x:Then ∑x◢Goto 5:IfEnd:",
       "bytes": 13,
+      "outputs": {
+        "∑x": "猜中了！"
+      },
       "comment": "檢查答案"
     },
     {
@@ -69,6 +78,9 @@
     {
       "code": "0→X:Fix 1:A◢Goto 5",
       "bytes": 11,
+      "outputs": {
+        "A": "猜測提示"
+      },
       "comment": "顯示提示"
     }
   ],

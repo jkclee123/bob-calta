@@ -9,6 +9,9 @@
     {
       "code": "Lbl 0:M→D:?→M:M=0⇒Goto 9:D→M:Fix 0:",
       "bytes": 25,
+      "prompts": {
+        "M": "畫面顯示剩餘牌數。輸入 0 洗牌開新局，輸入 1 派一張牌。"
+      },
       "comment": "顯示剩餘牌數，指令輸入"
     },
     {
@@ -29,6 +32,9 @@
     {
       "code": "X+Y₁₀^(-D→X:C<3⇒X→A:C≥3⇒X→B:1M⁻:D+.1C:Norm 2◢Goto 0:",
       "bytes": 40,
+      "outputs": {
+        "Norm 2": "點數及花色"
+      },
       "comment": "標記牌已派出，顯示牌"
     },
     {

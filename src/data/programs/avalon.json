@@ -9,6 +9,9 @@
     {
       "code": "Lbl 0:Norm 2:60→M:?→M:",
       "bytes": 15,
+      "prompts": {
+        "M": "輸入 0 派角色，1 至 5 收任務牌，大於 5 的整數設定討論秒數。輸入負數可選領袖，例如 −10 代表十人。"
+      },
       "comment": "功能選單"
     },
     {
@@ -19,6 +22,9 @@
     {
       "code": "-MRan#+.5◢",
       "bytes": 7,
+      "outputs": {
+        "-MRan#+.5": "領袖座號"
+      },
       "comment": "隨機選出領袖"
     },
     {
@@ -29,6 +35,11 @@
     {
       "code": "Lbl 2:?→A:?→B:?→C:ClrStat:0DT:Lbl 3:A-n+1→Y:",
       "bytes": 31,
+      "prompts": {
+        "A": "輸入玩家總人數，例如 10。",
+        "B": "輸入壞人人數，例如 3。",
+        "C": "輸入好人陣營的特殊角色人數，例如 2。"
+      },
       "comment": "抽角色牌：設定"
     },
     {
@@ -49,16 +60,25 @@
     {
       "code": "-Y◢₁₀^(-XDT:X-B→X:",
       "bytes": 14,
+      "outputs": {
+        "-Y": "剩餘牌數提示"
+      },
       "comment": "抽角色牌：顯示剩餘牌數"
     },
     {
       "code": "If X≥0:Then (Gσσ)⁻¹(69-(68-X)(X< C→D:GσσD◢",
       "bytes": 34,
+      "outputs": {
+        "GσσD": "好人角色"
+      },
       "comment": "抽角色牌：顯示好人陣營角色"
     },
     {
       "code": "Else -X÷BA→D:BAD◢IfEnd:",
       "bytes": 15,
+      "outputs": {
+        "BAD": "壞人角色"
+      },
       "comment": "抽角色牌：顯示壞人陣營角色"
     },
     {
@@ -74,11 +94,18 @@
     {
       "code": "Lbl 9:M→D:?→D:D≠0⇒D≠1⇒Goto 9:X+D→X:Next:",
       "bytes": 30,
+      "prompts": {
+        "D": "請隊員輪流出牌。輸入 0 代表成功，1 代表失敗。"
+      },
       "comment": "出任務牌：任務成功／失敗"
     },
     {
       "code": "tFBσYZ₀◢X◢Goto 0",
       "bytes": 11,
+      "outputs": {
+        "tFBσYZ₀": "按 EXE 查看票數",
+        "X": "失敗票數"
+      },
       "comment": "出任務牌：顯示任務失敗牌數量"
     }
   ],

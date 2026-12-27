@@ -4,10 +4,15 @@
   "description": "計算兩個日期之間的日數（不包括結束日）。",
   "image": "/images/programs/date_duration.png",
   "mode": "REG Lin",
+  "resultLabel": "相隔日數",
   "code": [
     {
       "code": "?→X:?→Y:ClrStat:Deg:X,YDT:0→M:Fix 0:",
       "bytes": 24,
+      "prompts": {
+        "X": "輸入開始日期，年月日共八位數，例如 20240415。",
+        "Y": "輸入結束日期，例如 20250609。日數不包括結束日。"
+      },
       "comment": "輸入開始日期及結束日期"
     },
     {

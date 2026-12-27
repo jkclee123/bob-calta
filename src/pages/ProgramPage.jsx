@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useDocumentTitle } from '../utils/useDocumentTitle';
 import programsData from '../data/programs/index.js';
@@ -7,11 +7,32 @@ import InlineText from '../components/InlineText';
 import ProgramReading from '../components/ProgramReading';
 import './ProgramPage.css';
 
+const ProgramSimulator = lazy(() => import('../components/ProgramSimulator'));
+
 const tabs = [
   { id: 'code', label: '程式', hash: '' },
   { id: 'usage', label: '如何使用', hash: '#usage' },
-  { id: 'principles', label: '運作原理', hash: '#principles' }
+  { id: 'principles', label: '運作原理', hash: '#principles' },
+  { id: 'simulator', label: '模擬器', hash: '#simulator' },
 ];
+
+function SimulatorTab({ active, program }) {
+  const [visited, setVisited] = useState(active);
+
+  useEffect(() => {
+    if (active) setVisited(true);
+  }, [active]);
+
+  if (!active && !visited) return null;
+
+  return (
+    <div hidden={!active}>
+      <Suspense fallback={<p className="simulator-loading" role="status">正在載入模擬器…</p>}>
+        <ProgramSimulator active={active} program={program} />
+      </Suspense>
+    </div>
+  );
+}
 
 function ProgramPage() {
   const { programId } = useParams();
@@ -86,13 +107,15 @@ function ProgramPage() {
           </nav>
 
           <div className="tab-content">
-            {activeTab === 'code' ? <CodeViewer program={program} /> : (
+            {activeTab === 'code' && <CodeViewer program={program} />}
+            {(activeTab === 'usage' || activeTab === 'principles') && (
               <ProgramReading
                 key={`${programId}-${activeTab}`}
                 sections={program[activeTab] ?? []}
                 sectionPrefix={activeTab === 'principles' ? 'analysis' : 'usage'}
               />
             )}
+            <SimulatorTab key={programId} active={activeTab === 'simulator'} program={program} />
           </div>
         </div>
       </div>

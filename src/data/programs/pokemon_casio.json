@@ -4,35 +4,61 @@
   "description": "寵物小精靈對戰輔助程式，計算傷害、判定招式命中率和追蹤生命值。支援能力等級修正、會心一擊、多段攻擊和狀態異常機率。",
   "image": "/images/programs/pokemon_casio.png",
   "mode": "REG Lin",
+  "resultLabel": "剩餘生命值（%）",
   "code": [
     {
       "code": "Lbl 0:Norm 2:100→M:?→M:Fix 0:M=13⇒Goto 1:M=100⇒Goto 5:M<0⇒Goto 8:M=99⇒Goto 9:",
       "bytes": 51,
+      "prompts": {
+        "M": "輸入 100 計算傷害，99 調整生命值，13 擲回合數。也可輸入命中率，例如 70 代表 70%。"
+      },
       "comment": "功能選單"
     },
     {
       "code": "M<1⇒100M→M:If M>100Ran#:Then Yeαh◢Else FuCkeD◢IfEnd:Goto 0:",
       "bytes": 38,
+      "outputs": {
+        "Yeαh": "命中",
+        "FuCkeD": "未命中"
+      },
       "comment": "判定招式命中率或狀態異常機率"
     },
     {
       "code": "Lbl 1:1→A:?→A:3→B:?→B:(B-A+1)Ran#+A-.5:Ans◢Goto 0:",
       "bytes": 38,
+      "prompts": {
+        "A": "輸入隨機回合數的下限。",
+        "B": "輸入隨機回合數的上限。"
+      },
+      "outputs": {
+        "Ans": "抽選結果"
+      },
       "comment": "在兩個數字之間隨機選取（例如：決定睡眠回合數）"
     },
     {
       "code": "Lbl 5:0,0;0DT:n→Y:?→Y:maxX→A:maxY→D:ClrStat:0,0;YDT:",
       "bytes": 35,
+      "prompts": {
+        "Y": "輸入招式威力，例如 90。"
+      },
       "comment": "輸入招式威力"
     },
     {
       "code": "?→A:A,0;0DT:0→B:?→B:A(2+B(B>0→M:Rnd(M÷(2-B(B<0))-.5→X:Rnd(.5M-.5→C:",
       "bytes": 60,
+      "prompts": {
+        "A": "輸入攻擊方的攻擊或特攻數值。",
+        "B": "輸入攻擊方的能力等級（−6 至 6），沒有升降請填 0。"
+      },
       "comment": "輸入攻擊方攻擊力和攻擊等級"
     },
     {
       "code": "?→D:0,D;0DT:0→B:?→B:.44Y→Y:D÷(2-B(B<0→M:",
       "bytes": 39,
+      "prompts": {
+        "D": "輸入防守方的防禦或特防數值。",
+        "B": "輸入防守方的能力等級（−6 至 6），沒有升降請填 0。"
+      },
       "comment": "輸入防守方防禦力和防禦等級"
     },
     {
@@ -43,26 +69,46 @@
     {
       "code": "0→C:?→C:7C²÷48-16⁻¹C+24⁻¹-(C<0→Y:",
       "bytes": 31,
+      "prompts": {
+        "C": "輸入會心一擊等級。一般為 0，−1 表示不會觸發。"
+      },
       "comment": "輸入會心一擊等級"
     },
     {
       "code": "0→D:Lbl 6:Norm 2:D→X:?→X:Fix 0:X=1⇒Goto 7:X=D⇒Goto 6:Rnd(XA-.5→A:Rnd(XB-.5→B:Fix 1:.01D+10Rnd(X→D:Goto 6:",
       "bytes": 71,
+      "prompts": {
+        "X": "逐一輸入傷害倍率，每個倍率按一次 EXE。輸入 1 結束設定。"
+      },
       "comment": "逐一輸入傷害修正值"
     },
     {
       "code": "Lbl 7:1→M:?→M:Lbl 8:M<0⇒-M→M:0→D:",
       "bytes": 27,
+      "prompts": {
+        "M": "輸入這招的攻擊次數。"
+      },
       "comment": "輸入攻擊次數"
     },
     {
       "code": "For M→M To 1 Step -1:A→X:If Y>Ran#:Then B→X:Cret◢IfEnd:D-Rnd(X(.15Ran#+.85)-.5→D:Next:",
       "bytes": 52,
+      "outputs": {
+        "Cret": "會心一擊"
+      },
       "comment": "計算每次攻擊傷害"
     },
     {
       "code": "Lbl 9:?→D:159→C:?→C:159→M:?→M:2(D<0)-1:C+Rnd(D+.5Ans→C:C<0⇒0→C:C>M⇒M→C:C◢100C÷M",
       "bytes": 71,
+      "prompts": {
+        "D": "確認生命值變化量，負數扣血，正數回復。",
+        "C": "輸入目前生命值。",
+        "M": "輸入生命值上限。"
+      },
+      "outputs": {
+        "C": "剩餘生命值"
+      },
       "comment": "輸入傷害、當前生命值和最大生命值"
     }
   ],
