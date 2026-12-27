@@ -107,7 +107,7 @@ function ProgramPage() {
           </nav>
 
           <div className="tab-content">
-            {activeTab === 'code' && <CodeViewer program={program} />}
+            {activeTab === 'code' && <CodeViewer key={`code-${programId}`} program={program} />}
             {(activeTab === 'usage' || activeTab === 'principles') && (
               <ProgramReading
                 key={`${programId}-${activeTab}`}
