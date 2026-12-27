@@ -133,59 +133,18 @@
 .program-reading {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(16px, 3vw, 32px);
-  max-width: 1080px;
+  gap: 16px;
+  width: 100%;
+  max-width: 840px;
   margin-inline: auto;
   color: var(--text-secondary);
   line-height: 1.8;
 }
 
-.reading-toc,
 .reading-section {
   border: 1px solid var(--border-primary);
   border-radius: 12px;
   background: var(--bg-tertiary);
-}
-
-.reading-toc {
-  padding: 16px;
-}
-
-.reading-toc h2 {
-  margin-bottom: 8px;
-  color: var(--text-primary);
-  font-size: 1rem;
-}
-
-.reading-toc ol {
-  padding-inline-start: 1.5em;
-}
-
-.reading-toc a {
-  display: block;
-  padding-block: 4px;
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
-  overflow-wrap: anywhere;
-}
-
-.reading-toc a:hover,
-.reading-toc a[aria-current] {
-  color: var(--color-accent);
-}
-
-.reading-sections {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-  width: 100%;
-  max-width: 840px;
-  margin-inline: auto;
-}
-
-.reading-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
@@ -396,17 +355,6 @@ body:has(.reading-image-dialog[open]) {
 }
 
 @media (min-width: 960px) {
-  .program-reading:has(.reading-toc) {
-    grid-template-columns: minmax(11rem, 1fr) minmax(0, 3fr);
-  }
-
-  .reading-toc {
-    position: sticky;
-    top: 90px;
-    max-height: calc(100dvh - 110px);
-    overflow: auto;
-  }
-
   .reading-explanation {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }

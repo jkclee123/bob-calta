@@ -91,7 +91,6 @@ function ProgramPage() {
                 key={`${programId}-${activeTab}`}
                 sections={program[activeTab] ?? []}
                 sectionPrefix={activeTab === 'principles' ? 'analysis' : 'usage'}
-                hash={hash}
               />
             )}
           </div>

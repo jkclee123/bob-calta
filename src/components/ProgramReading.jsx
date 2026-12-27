@@ -1,5 +1,4 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
 import InlineText from './InlineText';
 
 function ReadingImage({ src, alt }) {
@@ -110,45 +109,24 @@ function ReadingBlock({ block, sectionTitle }) {
   return null;
 }
 
-export default function ProgramReading({ sections, sectionPrefix, hash }) {
+export default function ProgramReading({ sections, sectionPrefix }) {
   if (!sections.length) return <p className="reading-empty">暫無內容。</p>;
 
   return (
     <div className="program-reading">
-      {sections.length > 1 && (
-        <nav className="reading-toc" aria-labelledby="reading-toc-title">
-          <h2 id="reading-toc-title">目錄</h2>
-          <ol>
-            {sections.map((section, index) => {
-              const sectionHash = `#${sectionPrefix}-${index}`;
+      {sections.map((section, index) => {
+        const sectionId = `${sectionPrefix}-${index}`;
+        const headingId = `${sectionId}-title`;
 
-              return (
-                <li key={sectionHash}>
-                  <Link to={sectionHash} aria-current={sectionHash === hash ? 'location' : undefined}>
-                    <InlineText text={section.title} />
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
-      )}
-
-      <div className="reading-sections">
-        {sections.map((section, index) => {
-          const sectionId = `${sectionPrefix}-${index}`;
-          const headingId = `${sectionId}-title`;
-
-          return (
-            <section key={sectionId} id={sectionId} className="reading-section" aria-labelledby={headingId} tabIndex={-1}>
-              <h2 id={headingId}><InlineText text={section.title} /></h2>
-              {section.blocks.map((block, index) => (
-                <ReadingBlock key={index} block={block} sectionTitle={section.title} />
-              ))}
-            </section>
-          );
-        })}
-      </div>
+        return (
+          <section key={sectionId} id={sectionId} className="reading-section" aria-labelledby={headingId} tabIndex={-1}>
+            <h2 id={headingId}><InlineText text={section.title} /></h2>
+            {section.blocks.map((block, index) => (
+              <ReadingBlock key={index} block={block} sectionTitle={section.title} />
+            ))}
+          </section>
+        );
+      })}
     </div>
   );
 }
