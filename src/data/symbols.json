@@ -12,7 +12,7 @@
             "en": "Input prompt - displays '{variable}?' and assigns input value to a variable",
             "zh": "輸入提示符 - 顯示輸入提示符 \"{變量}?\" 並將輸入的數值賦給一個變量"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 1"
         },
         {
           "symbol": "→",
@@ -20,7 +20,7 @@
             "en": "Variable assignment - assigns the value obtained by the element on the left to the variable on the right",
             "zh": "變量賦值 - 將由左側元素求得的數值賦給右側的變量"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 2 / SHIFT RCL"
         },
         {
           "symbol": ":",
@@ -28,7 +28,7 @@
             "en": "Separator code - separates statements without stopping program execution",
             "zh": "分割碼 - 分割語句，不停止程序的執行"
           },
-          "howToType": "EXE"
+          "howToType": "SHIFT 3 3 / EXE"
         },
         {
           "symbol": "◢",
@@ -36,7 +36,7 @@
             "en": "Output command - pauses program execution and displays result (Disp symbol appears)",
             "zh": "輸出指令 - 暫停程式的執行並顯示現在的執行結果（Disp 符號會出現）"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 4"
         },
         {
           "symbol": "⇒",
@@ -44,7 +44,7 @@
             "en": "Conditional branching command used with relational operators. Executes statement1 if condition is true, skips if false",
             "zh": "與關係運算符一起使用的條件分枝指令。若條件為真則執行語句1，若為假則跳過"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ▶ 1"
         },
         {
           "symbol": "Goto",
@@ -52,7 +52,7 @@
             "en": "Unconditional jump to corresponding Lbl n (n = 0 to 9)",
             "zh": "無條件跳轉到相應的標籤 n（n = 0 至 9）"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ▶ ▶ ▶ 1"
         },
         {
           "symbol": "Lbl",
@@ -60,7 +60,7 @@
             "en": "Label definition for Goto and loops (n = 0 to 9)",
             "zh": "Goto 和循環的標籤定義（n = 0 至 9）"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ▶ ▶ ▶ 2"
         },
         {
           "symbol": "While",
@@ -68,7 +68,7 @@
             "en": "Repeats statements while conditional expression is true (non-zero)",
             "zh": "當條件表達式為真（非零）時，反覆執行語句"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ▶ ▶ ▶ ▶ 1"
         },
         {
           "symbol": "WhileEnd",
@@ -76,7 +76,7 @@
             "en": "End of a While loop - execution jumps here when condition becomes false",
             "zh": "While 循環的結束 - 當條件變為假時跳轉到此處"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ▶ ▶ ▶ ▶ 2"
         },
         {
           "symbol": "For",
@@ -84,7 +84,7 @@
             "en": "Start of For loop - repeats as control variable increments from start to end value",
             "zh": "For 循環的開始 - 控制變量從開始值增量到結束值時反覆執行"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ◀ ◀ ◀ 1"
         },
         {
           "symbol": "To",
@@ -92,7 +92,7 @@
             "en": "Used in For loops to specify the ending value",
             "zh": "在 For 循環中指定結束值"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ◀ ◀ ◀ 2"
         },
         {
           "symbol": "Step",
@@ -100,7 +100,7 @@
             "en": "Used in For loops to specify the increment step amount",
             "zh": "在 For 循環中指定增量步數"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ◀ ◀ ◀ 3"
         },
         {
           "symbol": "Next",
@@ -108,7 +108,7 @@
             "en": "End of For loop - increments control variable and checks condition",
             "zh": "For 循環的結束 - 增量控制變量並檢查條件"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ◀ ◀ ◀ ◀ 1"
         },
         {
           "symbol": "Break",
@@ -116,7 +116,7 @@
             "en": "Forces break in For or While loop, jumps to next command (used in Then statements)",
             "zh": "強制中斷 For 或 While 循環，跳至下一個指令（通常用在 Then 語句中）"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ◀ ◀ ◀ ◀ 2"
         },
         {
           "symbol": "If",
@@ -124,7 +124,7 @@
             "en": "Controls program execution branching based on conditional expression (true/false)",
             "zh": "根據條件表達式（真/假）控制程式執行分歧"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ◀ 1"
         },
         {
           "symbol": "Then",
@@ -132,7 +132,7 @@
             "en": "Must accompany If - marks statements executed when If condition is true",
             "zh": "必須與 If 配對使用 - 標記當 If 條件為真時執行的語句"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ◀ 2"
         },
         {
           "symbol": "Else",
@@ -140,7 +140,7 @@
             "en": "Optional - marks statements executed when If condition is false",
             "zh": "可選 - 標記當 If 條件為假時執行的語句"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ◀ ◀ 1"
         },
         {
           "symbol": "IfEnd",
@@ -148,7 +148,7 @@
             "en": "Required - marks end of If statement block, prevents unexpected execution results",
             "zh": "必需 - 標記 If 語句塊的結束，防止意想不到的執行結果"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ◀ ◀ 2"
         }
       ]
     },
@@ -164,7 +164,7 @@
             "en": "Equality comparison operator",
             "zh": "等於比較運算符"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ▶ 2"
         },
         {
           "symbol": "≠",
@@ -172,7 +172,7 @@
             "en": "Not-equal comparison operator",
             "zh": "不等於比較運算符"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ▶ 3"
         },
         {
           "symbol": ">",
@@ -180,7 +180,7 @@
             "en": "Greater-than comparison operator",
             "zh": "大於比較運算符"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ▶ ▶ 1"
         },
         {
           "symbol": "<",
@@ -188,7 +188,7 @@
             "en": "Less-than comparison operator",
             "zh": "小於比較運算符"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ▶ ▶ 2"
         },
         {
           "symbol": "≥",
@@ -196,7 +196,7 @@
             "en": "Greater-than-or-equal comparison operator",
             "zh": "大於等於比較運算符"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ▶ ▶ 3"
         },
         {
           "symbol": "≤",
@@ -204,7 +204,7 @@
             "en": "Less-than-or-equal comparison operator",
             "zh": "小於等於比較運算符"
           },
-          "howToType": "SHIFT 3 (P-CMD)"
+          "howToType": "SHIFT 3 ▶ ▶ 4"
         }
       ]
     },
@@ -380,7 +380,7 @@
             "en": "Variable B",
             "zh": "變量 B"
           },
-          "howToType": "ALPHA ○,,,"
+          "howToType": "ALPHA °,,,"
         },
         {
           "symbol": "C",
@@ -543,10 +543,7 @@
             "en": "Set display mode to fixed decimal places (0-9)",
             "zh": "固定輸出的計算結果的小數位數 (0-9)"
           },
-          "howToType": {
-            "en": "SHIFT MODE (SETUP) ▶ 1 (Fix) 0-9",
-            "zh": "SHIFT MODE (SETUP) ▶ 1 (Fix) 0-9"
-          }
+          "howToType": "SHIFT MODE ▶ 1"
         },
         {
           "symbol": "Norm",
@@ -554,10 +551,7 @@
             "en": "Set display mode to Norm1 or Norm2",
             "zh": "指定計算結果的輸出是使用 Norm1 還是使用 Norm2"
           },
-          "howToType": {
-            "en": "SHIFT MODE (SETUP) ▶ 3 (Norm) 1 or 2",
-            "zh": "SHIFT MODE (SETUP) ▶ 3 (Norm) 1 或 2"
-          }
+          "howToType": "SHIFT MODE ▶ 3"
         },
         {
           "symbol": "Deg",
@@ -598,10 +592,7 @@
             "en": "Set display to scientific notation with fixed significant digits (1-10)",
             "zh": "設置顯示為科學記數法，固定有效位數 (1-10)"
           },
-          "howToType": {
-            "en": "SHIFT MODE (SETUP) ▶ 2 (Sci) 0-9",
-            "zh": "SHIFT MODE (SETUP) ▶ 2 (Sci) 0-9"
-          }
+          "howToType": "SHIFT MODE ▶ 2"
         },
         {
           "symbol": "FreqOn",
@@ -690,6 +681,54 @@
             "zh": "物理常數：真空阻抗 (376.730313668)"
           },
           "howToType": "SHIFT 7 (CONST) ◀ 1"
+        },
+        {
+          "symbol": "e",
+          "description": {
+            "en": "Elementary charge (the e in Yeαh)",
+            "zh": "基本電荷（Yeαh 中的 e）"
+          },
+          "howToType": "SHIFT 7 ◀ ◀ ◀ ◀ ◀ 3"
+        },
+        {
+          "symbol": "α",
+          "description": {
+            "en": "Fine-structure constant",
+            "zh": "精細結構常數"
+          },
+          "howToType": "SHIFT 7 ▶ ▶ 2"
+        },
+        {
+          "symbol": "h",
+          "description": {
+            "en": "Planck constant",
+            "zh": "普朗克常數"
+          },
+          "howToType": "SHIFT 7 ▶ 2"
+        },
+        {
+          "symbol": "u",
+          "description": {
+            "en": "Atomic mass constant",
+            "zh": "原子質量常數"
+          },
+          "howToType": "SHIFT 7 ▶ ▶ ▶ ▶ 1"
+        },
+        {
+          "symbol": "k",
+          "description": {
+            "en": "Boltzmann constant",
+            "zh": "玻爾茲曼常數"
+          },
+          "howToType": "SHIFT 7 ◀ ◀ ◀ ◀ 1"
+        },
+        {
+          "symbol": "rₑ",
+          "description": {
+            "en": "Classical electron radius",
+            "zh": "經典電子半徑"
+          },
+          "howToType": "SHIFT 7 ▶ ▶ 3"
         }
       ]
     },
@@ -774,12 +813,12 @@
         {
           "symbol": "▫",
           "description": {
-            "en": "Convert between decimal and sexagesimal",
-            "zh": "十進制和六十進制之間轉換"
+            "en": "Degrees, minutes and seconds (°′″). Press the key directly below B.",
+            "zh": "度、分、秒（°′″）。按 B 正下方的鍵。"
           },
-          "howToType": "○,,,"
+          "howToType": "°,,,"
         }
       ]
     }
   }
-} 
+}
