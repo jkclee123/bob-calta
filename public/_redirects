@@ -1,0 +1,5 @@
+# Serve the app shell for React Router paths while missing assets return 404.
+/symbols / 200
+/symbols/ / 200
+/program/:id / 200
+/program/:id/ / 200

@@ -3,11 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "dev": "vite",
     "start": "vite",
     "test": "node --test",
+    "test:hosting": "node --test scripts/smoke-hosting.mjs",
     "build": "vite build",
+    "check": "bun run test && bun run build && bun run test:hosting",
+    "deploy:dry-run": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -17,7 +22,8 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0",
-    "vite": "^6.4.5"
+    "vite": "^6.4.5",
+    "wrangler": "^4.177.0"
   },
   "engines": {
     "node": "24.x"

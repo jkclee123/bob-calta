@@ -35,7 +35,7 @@
 
 ## 在本機執行
 
-使用 Node.js 24 和 Bun，在專案目錄執行以下指令。
+使用 Node.js 24 和 Bun 1.5.0，在專案目錄執行以下指令。
 
 ```sh
 bun install --frozen-lockfile
@@ -43,6 +43,33 @@ bun run dev
 ```
 
 執行 `bun run test` 可檢查模擬器運算及各程式的操作流程。執行 `bun run build` 即可產生用於部署的 `dist/` 目錄。
+
+## 部署至 Cloudflare Workers
+
+`bob-calta` 使用 Workers Static Assets 發佈 Vite 產生的 `dist/`，正式網址為 [bob-calta.jkclee123.workers.dev](https://bob-calta.jkclee123.workers.dev)。`public/_redirects` 將 `/symbols` 和 `/program/:id` 直接重寫至首頁 HTML，保留原網址、查詢參數及頁籤片段。不存在的靜態檔案會回傳 HTTP 404，Vite 產生的 `/assets/*` 則使用一年不可變快取。
+
+在 Cloudflare 控制台的 **Workers & Pages → bob-calta → Settings → Builds** 連接 GitHub 儲存庫 `jkclee123/bob-calta`，並設定下列項目。只有推送至 `main` 才會觸發正式部署。
+
+| 設定 | 值 |
+| --- | --- |
+| 正式分支 | `main` |
+| 根目錄及監察路徑 | `/` 和 `*` |
+| 預覽建置 | 停用 |
+| 建置指令 | `bun install --frozen-lockfile && bun run check && bun run deploy:dry-run` |
+| 部署指令 | `bun run deploy` |
+| 建置環境變數 | `NODE_VERSION=24`、`BUN_VERSION=1.5.0`、`SKIP_DEPENDENCY_INSTALL=1` |
+
+`bun run check` 會執行 Node.js 測試、建置網站，再用本機 Wrangler 驗證路由、靜態資源及快取標頭。`bun run deploy:dry-run` 會驗證部署設定。手動發佈時，先在預定發佈的版本執行同一組建置指令，再以已登入正式帳戶的 Wrangler 執行 `bun run deploy`，發佈通過檢查的 `dist/`。
+
+發佈後，在 Cloudflare 的建置紀錄核對提交版本，並對正式網址執行主機測試。
+
+```sh
+SMOKE_TEST_ORIGIN=https://bob-calta.jkclee123.workers.dev bun run test:hosting
+```
+
+建置失敗時，上一個部署會繼續提供服務，可在建置紀錄查看失敗的步驟。若已發佈的版本有問題，先暫停自動建置，再到 **Deployments** 回復至上一個正常版本，並用上述指令驗證。修正或還原 `main` 上有問題的提交後，再恢復自動建置並重新發佈。
+
+設定及回復操作可參閱 [Workers Builds 設定](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)及 [Workers 版本回復](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)。
 
 ## 更新內容
 
