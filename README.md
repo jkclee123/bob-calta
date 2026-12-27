@@ -71,6 +71,8 @@ SMOKE_TEST_ORIGIN=https://bob-calta.jkclee123.workers.dev bun run test:hosting
 
 設定及回復操作可參閱 [Workers Builds 設定](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)及 [Workers 版本回復](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)。
 
+過渡期間，舊網址 `bob-calta.vercel.app` 會以 HTTP 307 將訪客轉往新網址。刪除 Vercel 專案後，舊網址便會失效，請更新書籤。
+
 ## 更新內容
 
 每個程式的資料存放在 `src/data/programs/` 下的 JSON 檔案。`code` 記錄程式碼、字節數和註解，`usage` 和 `principles` 分別對應「如何使用」和「運作原理」。每節都有標題 `title` 和按閱讀順序排列的 `blocks`，可按需要加入段落、操作步驟、顯示結果、表格、提示、圖片或程式碼解說。
