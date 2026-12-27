@@ -1,16 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { useLanguage } from '../contexts/LanguageContext';
-import { useDocumentTitle } from '../utils/useDocumentTitle';
 import programsData from '../data/programs/index.js';
+import InlineText from '../components/InlineText';
 import './HomePage.css';
 
 const HomePage = () => {
-  const { t } = useLanguage();
   const gridRef = useRef(null);
-
-  // Set document title for homepage
-  useDocumentTitle("Bob's Calta");
 
   useEffect(() => {
     const cards = gridRef.current?.querySelectorAll('.program-card-link');
@@ -37,10 +32,7 @@ const HomePage = () => {
       {/* Banner Card */}
       <section className="banner-section">
         <div className="container">
-          <h1 className="banner-title">{t({
-            en: "Casio fx-50FH II Program Collection by Bob",
-            zh: "Casio fx-50FH II 計數機程式集"
-          })}</h1>
+          <h1 className="banner-title">Casio fx-50FH II 計數機程式集</h1>
         </div>
       </section>
 
@@ -48,7 +40,7 @@ const HomePage = () => {
       <section className="programs-section">
         <div className="container">
           <div className="programs-grid" ref={gridRef}>
-            {Object.values(programsData).map((program, index) => (
+            {Object.values(programsData).map((program) => (
               <Link
                 key={program.id}
                 to={`/program/${program.id}`}
@@ -60,13 +52,13 @@ const HomePage = () => {
                     {program.imageSet?.png && <source type="image/png" srcSet={program.imageSet.png} />}
                     <img
                       src={program.image}
-                      alt={`${t(program.name)} preview`}
+                      alt=""
                       className="program-card-image"
                     />
                   </picture>
                   <div className="program-card-content">
-                    <h3 className="program-card-title">{t(program.name)}</h3>
-                    <p className="program-card-description">{t(program.description)}</p>
+                    <h2 className="program-card-title">{program.name}</h2>
+                    <p className="program-card-description"><InlineText text={program.description} /></p>
                   </div>
                 </div>
               </Link>
@@ -78,4 +70,4 @@ const HomePage = () => {
   );
 };
 
-export default HomePage; 
+export default HomePage;

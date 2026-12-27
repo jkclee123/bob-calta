@@ -38,7 +38,7 @@
   object-fit: contain;
 }
 
-.logo h1 {
+.logo-name {
   font-family: 'Space Grotesk', system-ui, sans-serif;
   font-size: 24px;
   font-weight: 800;
@@ -69,12 +69,6 @@
   background-color: var(--color-accent-alpha);
 }
 
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
 /* Responsive Design */
 @media (max-width: 768px) {
   .header {
@@ -96,7 +90,7 @@
     width: 32px;
   }
 
-  .logo h1 {
+  .logo-name {
     font-size: 20px;
   }
 
@@ -132,7 +126,7 @@
     width: 32px;
   }
 
-  .logo h1 {
+  .logo-name {
     font-size: 16px;
   }
 

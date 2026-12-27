@@ -1,6 +1,6 @@
 import React, { useRef, useLayoutEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
-import { LanguageProvider } from './contexts/LanguageContext';
+import { useDocumentTitle } from './utils/useDocumentTitle';
 import Header from './components/Header';
 import HomePage from './pages/HomePage';
 import ProgramPage from './pages/ProgramPage';
@@ -12,6 +12,7 @@ function AppContent() {
   const location = useLocation();
   const navigationType = useNavigationType();
   const isHomePage = location.pathname === '/';
+  useDocumentTitle(null, isHomePage);
   
   // Refs to track scroll position and previous path
   const homeScrollPos = useRef(0);
@@ -34,7 +35,7 @@ function AppContent() {
 
     // 3. If we are navigating TO a new page (not Home) via PUSH, scroll to top
     // This handles SymbolsPage and other new routes
-    if (location.pathname !== '/' && navigationType === 'PUSH') {
+    if (location.pathname !== '/' && prevPath.current !== location.pathname && navigationType === 'PUSH') {
       window.scrollTo(0, 0);
     }
 
@@ -61,11 +62,9 @@ function AppContent() {
 
 function App() {
   return (
-    <LanguageProvider>
-      <Router>
-        <AppContent />
-      </Router>
-    </LanguageProvider>
+    <Router>
+      <AppContent />
+    </Router>
   );
 }
 

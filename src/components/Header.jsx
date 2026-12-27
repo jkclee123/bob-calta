@@ -1,66 +1,27 @@
-import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { useLanguage } from '../contexts/LanguageContext';
-import LanguageSelector from './LanguageSelector';
+import { NavLink, Link, useMatch } from 'react-router-dom';
 import './Header.css';
 
 const Header = () => {
-  const { t } = useLanguage();
-  const location = useLocation();
-
-  // Check if current path matches any of the nav item's paths
-  const isNavItemActive = (currentPath, paths) => {
-    return paths.some(path => {
-      if (path === '/') {
-        return currentPath === '/';
-      }
-      if (path === '/program/:programId') {
-        return currentPath.startsWith('/program/');
-      }
-      return currentPath === path;
-    });
-  };
-
-  const navItems = [
-    {
-      paths: ['/', '/program/:programId'],
-      label: { en: 'Programs', zh: '程式' }
-    },
-    {
-      paths: ['/symbols'],
-      label: { en: 'Symbols', zh: '符號' }
-    }
-  ];
+  const isProgramPage = useMatch('/program/:programId');
 
   return (
     <header className="header">
       <div className="header-container">
         <div className="header-left">
-          <Link 
-            to="/" 
-            className="logo"
-          >
-            <img src="/logo.png" alt="Bob's Calta Logo" className="logo-image" />
-            <h1>{t({ en: "Bob's Calta", zh: "Bob's Calta" })}</h1>
+          <Link to="/" className="logo">
+            <img src="/logo.png" alt="" className="logo-image" />
+            <span className="logo-name">Bob's Calta</span>
           </Link>
-          <nav className="nav">
-            {navItems.map((item) => (
-              <Link
-                key={item.paths[0]}
-                to={item.paths[0]}
-                className={`nav-link ${isNavItemActive(location.pathname, item.paths) ? 'active' : ''}`}
-              >
-                {t(item.label)}
-              </Link>
-            ))}
+          <nav className="nav" aria-label="主選單">
+            <NavLink to="/" end className={isProgramPage ? 'nav-link active' : 'nav-link'}>
+              程式
+            </NavLink>
+            <NavLink to="/symbols" className="nav-link">符號</NavLink>
           </nav>
-        </div>
-        <div className="header-right">
-          <LanguageSelector />
         </div>
       </div>
     </header>
   );
 };
 
-export default Header; 
+export default Header;

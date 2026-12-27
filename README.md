@@ -1,77 +1,43 @@
-# <img src="public/logo.svg" width="36" align="center"> Bob's Calta
+# <img src="public/logo.svg" width="36" align="center" alt=""> Bob's Calta
 
-A React web application showcasing a collection of calculator programs for the **Casio fx-50FH II**. This interactive documentation provides detailed program code, usage instructions, and mathematical analysis for various recreational programs.
+這裏收錄了九個適用於 **Casio fx-50FH II** 的計數機程式。每個程式都有繁體中文說明，方便你一邊操作計數機，一邊了解程式的運作方式。
 
-## 🌟 Features
+## 第一次使用
 
-- **Interactive Program Browser**: Browse through a collection of calculator programs with detailed documentation
-- **Multilingual Support**: Full English and Traditional Chinese language support
-- **Responsive Design**: Optimized for both desktop and mobile devices
-- **Detailed Code Analysis**: In-depth explanations of programming techniques and algorithms
-- **Symbol Reference**: Comprehensive guide to Casio fx-50FH II programming symbols
+1. 在首頁選擇程式，查看所需的計算模式和記憶容量。按「程式」頁內的次序，將程式碼輸入計數機。
+2. 遇到不熟悉的符號，可到「符號」頁按類別查閱按鍵組合。
+3. 開啟「如何使用」，跟着第一個例子操作，核對計數機顯示的結果。
+4. 想知道程式怎樣算出答案，可到「運作原理」查看演算過程和相關程式碼。
 
-## 📱 Programs Included
+## 程式一覽
 
-- **⚔️ Avalon**: Assistant for The Resistance: Avalon
-- **📅 Date Duration**: Calculate duration between dates
-- **🎲 Dice Roll**: Multi-dice simulator with selective re-rolls
-- **🧩 Mastermind**: Classic code-breaking game
-- **🃏 Poker Dealer**: Poker Card dealing simulation
-- **⏱️ Timer & Stopwatch**: Timing utilities
-- **⏱️ Timer with Counter**: Timer with counter function
-- **📐 Trigonometry**: Triangle complete solution calculator
+| 想做甚麼 | 程式 |
+| --- | --- |
+| 抽角色、選領袖或統計任務票 | 阿瓦隆 |
+| 算出兩個日期相隔多少天 | 日期差距 |
+| 一次擲多顆骰子，保留部分點數再擲 | 骰盅 |
+| 根據每次猜測的提示推斷答案 | 數字推理 |
+| 洗牌後逐張抽牌 | 啤牌機 |
+| 判定招式命中、計算傷害和記錄生命值 | 寵物小精靈對戰模擬器 |
+| 倒數或量度經過的時間 | 計時器及秒錶 |
+| 計時並記錄次數 | 記數計時器 |
+| 求三角形的未知邊長、角度和面積 | 三角形全解 |
 
-## 📁 Project Structure
+## 在本機執行
 
-```
-src/
-├── components/          # Reusable UI components
-│   ├── CodeViewer.js
-│   ├── CodeViewer.css
-│   ├── Header.js
-│   ├── Header.css
-│   ├── LanguageSelector.js
-│   └── LanguageSelector.css
-├── contexts/            # React context providers
-│   └── LanguageContext.js
-├── data/                # Program data and symbols
-│   ├── programs/        # Individual program JSON files
-│   └── symbols.json     # Calculator symbol reference
-├── pages/               # Main application pages
-│   ├── HomePage.js
-│   ├── HomePage.css
-│   ├── ProgramPage.js
-│   ├── ProgramPage.css
-│   ├── SymbolsPage.js
-│   └── SymbolsPage.css
-└── utils/               # Utility functions
-    ├── symbolFormatter.js
-    └── useDocumentTitle.js
+使用 Node.js 24 和 Bun，在專案目錄執行以下指令。
+
+```sh
+bun install --frozen-lockfile
+bun run dev
 ```
 
-## 🎯 Usage
+執行 `bun run build` 即可產生用於部署的 `dist/` 目錄。
 
-### Browsing Programs
+## 更新內容
 
-1. Visit the homepage to see all available programs
-2. Click on any completed program to view its details
-3. Each program page includes:
-   - Complete source code with line-by-line comments
-   - Usage instructions and parameter explanations
-   - Working examples with step-by-step execution
-   - Technical analysis of algorithms and techniques
+每個程式的資料存放在 `src/data/programs/` 下的 JSON 檔案。`code` 記錄程式碼、字節數和註解，`usage` 和 `principles` 分別對應「如何使用」和「運作原理」。每節都有標題 `title` 和按閱讀順序排列的 `blocks`，可按需要加入段落、操作步驟、顯示結果、表格、提示、圖片或程式碼解說。
 
-### Symbol Reference
+符號的分類、用途和輸入方法存放在 `src/data/symbols.json`。
 
-- Navigate to the "Symbols" page for a comprehensive guide to calculator programming symbols
-- Search and filter symbols by category
-- View detailed descriptions and input methods for each symbol
-
-### Language Support
-
-- Toggle between English and Traditional Chinese using the language selector
-- All content, including program descriptions and instructions, is fully localized
-
-## 🔗 Related Resources
-
-- [Casio fx-50FH II](https://www.casio.com/intl/scientific-calculators/product.Fx-50FHII) - Official calculator documentation
+[Casio fx-50FH II 產品資料](https://www.casio.com/intl/scientific-calculators/product.Fx-50FHII)

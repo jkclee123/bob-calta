@@ -1,13 +1,7 @@
 {
   "id": "poker_dealer",
-  "name": {
-    "en": "Poker Dealer",
-    "zh": "啤牌機"
-  },
-  "description": {
-    "en": "A virtual poker card dealer that deals cards one at a time.",
-    "zh": "模擬啤牌機，每次派一隻牌。"
-  },
+  "name": "啤牌機",
+  "description": "從一副 52 張的啤牌逐張派牌，洗牌前不會重複。",
   "image": "/images/programs/poker.png",
   "mode": "Comp",
   "memory": 199,
@@ -15,171 +9,126 @@
     {
       "code": "Lbl 0:M→D:?→M:M=0⇒Goto 9:D→M:Fix 0:",
       "bytes": 25,
-      "comment": {
-        "en": "Display remaining cards, command input",
-        "zh": "顯示剩餘牌數，指令輸入"
-      }
+      "comment": "顯示剩餘牌數，指令輸入"
     },
     {
       "code": "Lbl 1:Ran#→X:X≥.988⇒Goto 1:Rnd(10³X÷19+.5→X:",
       "bytes": 31,
-      "comment": {
-        "en": "Generate random number",
-        "zh": "生成隨機數"
-      }
+      "comment": "生成隨機數"
     },
     {
       "code": "Rnd(X÷4+.5-G→D:4(X÷4-D+1→C:A→X:C≥3⇒B→X:C-2(C≥3→Y:",
       "bytes": 46,
-      "comment": {
-        "en": "Calculate card's rank and suit",
-        "zh": "計算牌的點數和花色"
-      }
+      "comment": "計算牌的點數和花色"
     },
     {
       "code": "X₁₀^(D:Rnd(Ans-10Rnd(.1Ans-.5+G)-.5+G:(Ans=3)+(Ans=Y⇒Goto 1:",
       "bytes": 39,
-      "comment": {
-        "en": "Check if card has been dealt before",
-        "zh": "檢查牌是否已派出"
-      }
+      "comment": "檢查牌是否已派出"
     },
     {
       "code": "X+Y₁₀^(-D→X:C<3⇒X→A:C≥3⇒X→B:1M⁻:D+.1C:Norm 2◢Goto 0:",
       "bytes": 40,
-      "comment": {
-        "en": "Mark card as dealt, display card",
-        "zh": "標記牌已派出，顯示牌"
-      }
+      "comment": "標記牌已派出，顯示牌"
     },
     {
       "code": "Lbl 9:52→M:0→A:0→B:Goto 0",
       "bytes": 18,
-      "comment": {
-        "en": "Shuffle deck",
-        "zh": "洗牌"
-      }
+      "comment": "洗牌"
     }
   ],
-  "guide": {
-    "parameters": {
-      "en": [
-        "M: Display remaining cards, command input"
-      ],
-      "zh": [
-        "M: 顯示剩餘牌數，指令輸入"
-      ]
-    },
-    "instructions": {
-      "en": [
-        "Shuffle Deck: input 0 to M",
-        "Draw Card: input any other number to M",
-        "Cards displayed in [Rank].[Suit] format",
-        "Shuffle and reset the deck before first use"
-      ],
-      "zh": [
-        "洗牌：M 輸入0",
-        "派牌：M 輸入任何其他數字",
-        "啤牌以[點數].[花色]格式顯示",
-        "第一次使用前請洗牌"
-      ]
-    },
-    "examples": [
-      {
-        "title": {
-          "en": "Card format",
-          "zh": "啤牌格式"
-        },
-        "steps": [
-          {
-            "en": "7.1 → Seven of Diamonds ♦️",
-            "zh": "7.1 → 階磚七♦️"
-          },
-          {
-            "en": "5.2 → Five of Clubs ♣️",
-            "zh": "5.2 → 梅花五♣️"
-          },
-          {
-            "en": "12.3 → Queen of Hearts ♥️",
-            "zh": "12.3 → 紅心女♥️"
-          },
-          {
-            "en": "1.4 → Ace of Spades ♠️",
-            "zh": "1.4 → 葵扇煙♠️"
-          }
-        ]
-      }
-    ]
-  },
-  "analysis": [
+  "usage": [
     {
-      "title": {
-        "en": "Draw poker cards without replacement",
-        "zh": "不重複抽啤牌"
-      },
-      "problem": {
-        "en": "Casio Fx-50FH II do not have data structures like list, set or map to store dealt cards.",
-        "zh": "Casio Fx-50FH II 沒有列表、集合或映射等數據結構來儲存已派出的牌。"
-      },
-      "solution": {
-        "en": "Use decimal places to store dealt cards",
-        "zh": "用小數點位置儲存已派出的牌。"
-      },
-      "steps": [
+      "title": "開一副新牌，派出第一張",
+      "blocks": [
         {
-          "formula": "0.1234567890123",
-          "title": {
-            "en": "Store ranks by position",
-            "zh": "位置儲存點數"
-          },
-          "explanation": {
-            "en": "Each decimal place represents a rank. A is the 1st decimal place, 2 is the 2nd, and so on. Each variable can store up to 15 decimal place, which is enough for 13 ranks.",
-            "zh": "每個小數位代表一個點數。第1個小數位是A，第2個小數位是2，如此類推。每個變量最多可以儲存15個小數位，足夠記錄13個點數。"
-          }
+          "steps": [
+            "首次使用或想另開一局，在 M 輸入 `0` 洗牌。M 會顯示 52，表示有 52 張牌可派。",
+            "在 M 輸入 `1` 或其他非零數值派一張牌。假設顯示 7.1，這張是階磚七。",
+            "按執行鍵回到 M，剩餘牌數變成 51。要派下一張，再輸入 `1`。"
+          ]
         },
         {
-          "formula": "0.0123",
-          "title": {
-            "en": "Store suits by value",
-            "zh": "值儲存花色"
-          },
-          "explanation": {
-            "en": "Each decimal place stores value 0, 1, 2 or 3. 0 for none dealt, 1 for first suit dealt, 2 for second suit dealt, 3 for both suits dealt. Each decimal place can store up to 2 suits. Each variable can store up to 26 cards, 2 variables can store all 52 cards.",
-            "zh": "每個小數位儲存值為0、1、2或3。0表示未派出，1表示第一花色已派出，2表示第二花色已派出，3表示兩種花色都已派出。每個小數位可以儲存2種花色。每個變量最多可以儲存26張牌，2個變量可以儲存所有52張牌。"
-          }
-        },
+          "note": "派完 52 張後，在 M 輸入 `0` 才能開始派新一副。牌堆已空時再派牌，程式會一直重抽。"
+        }
+      ]
+    },
+    {
+      "title": "從顯示讀出點數和花色",
+      "blocks": [
+        "小數點前是點數，1 是煙士，11 是積士，12 是皇后，13 是老王。小數點後一位代表花色。",
         {
-          "formula": "var A: ♦️(1) ♣️(2), var B: ♥️(1) ♠️(2)",
-          "title": {
-            "en": "Suits store value",
-            "zh": "花色儲存值"
-          },
-          "explanation": {
-            "en": "We use variables A and B to store dealt cards. A stores cards of ♦️(1) and ♣️(2), B stores cards of ♥️(1) and ♠️(2).",
-            "zh": "我們用變量A和B來儲存已派出的牌。A儲存♦️(1)和♣️(2)，B儲存♥️(1)和♠️(2)。"
-          }
-        },
-        {
-          "formula": "([Store Value] = 3) OR ([Store Value] = [Drawn Card Store Value])",
-          "title": {
-            "en": "Check if card has been dealt",
-            "zh": "檢查牌是否已派出"
-          },
-          "explanation": {
-            "en": "If store value is 3 or same as drawn card store value, the card has been dealt.",
-            "zh": "如果儲存值是3，或與抽到的牌的儲存值相同，則牌已派出。"
-          }
-        },
-        {
-          "title": {
-            "en": "Performance discussion",
-            "zh": "性能討論"
-          },
-          "explanation": {
-            "en": "As the program keeps dealing cards, collision rate increases, performance degrades. That said, the program is optimized for use cases where only a small number of cards are dealt—such as in Texas Hold'em, where a maximum of 25 cards are dealt.",
-            "zh": "隨著程式不斷派牌，碰撞率增加，性能下降。然而，程式優化於少量派牌的情況——例如德州撲克，最多只會派25張牌。"
+          "table": {
+            "headers": [
+              "花色碼",
+              "花色",
+              "例子"
+            ],
+            "rows": [
+              [
+                "1",
+                "階磚 ♦",
+                "7.1 是階磚七"
+              ],
+              [
+                "2",
+                "梅花 ♣",
+                "5.2 是梅花五"
+              ],
+              [
+                "3",
+                "紅心 ♥",
+                "12.3 是紅心皇后"
+              ],
+              [
+                "4",
+                "葵扇 ♠",
+                "1.4 是葵扇煙士"
+              ]
+            ]
           }
         }
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "title": "怎樣記得已派過階磚七，同時保留梅花七？",
+      "blocks": [
+        "程式用 A 記階磚和梅花，用 B 記紅心和葵扇。兩個變數的小數位各按點數排列，第 7 個小數位就是兩款七。",
+        {
+          "table": {
+            "headers": [
+              "A 的第 7 個小數位",
+              "已派出的七"
+            ],
+            "rows": [
+              [
+                "0",
+                "兩張都未派"
+              ],
+              [
+                "1",
+                "階磚七"
+              ],
+              [
+                "2",
+                "梅花七"
+              ],
+              [
+                "3",
+                "兩張都已派"
+              ]
+            ]
+          }
+        },
+        "派階磚七時，程式在 A 的第 7 個小數位加 1。再抽中階磚七會重抽；若抽中梅花七，仍可派出，並在同一位加 2，記成 3。洗牌會把 A 和 B 歸零。"
+      ]
+    },
+    {
+      "title": "為甚麼派到尾段會慢下來？",
+      "blocks": [
+        "程式先把亂數分成 52 組，每組 19 個值，其餘 12 個值重抽。每組對應一張牌；碰到已派出的牌也要重抽。若只剩 1 張，每次抽到有效組別後只有 1/52 的機會抽中它。"
       ]
     }
   ]

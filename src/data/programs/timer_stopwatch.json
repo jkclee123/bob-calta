@@ -1,143 +1,70 @@
 {
   "id": "timer_stopwatch",
-  "name": {
-    "en": "Timer and Stopwatch",
-    "zh": "計時器及秒錶"
-  },
-  "description": {
-    "en": "Dual function program, can function as a countdown timer and a stopwatch.",
-    "zh": "雙功能程式，可以當計時器及秒錶用。"
-  },
+  "name": "計時器及秒錶",
+  "description": "設定等候時間，或用秒錶量度一件事花了多久。",
   "image": "/images/programs/timer.png",
   "mode": "Comp",
   "code": [
     {
       "code": "50→A:3600→B:",
       "bytes": 12,
-      "comment": {
-        "en": "Set up constants",
-        "zh": "設定常數"
-      }
+      "comment": "設定常數"
     },
     {
       "code": "Lbl 0:D÷AB▫→Y:?→Y:",
       "bytes": 15,
-      "comment": {
-        "en": "Display timer, command input",
-        "zh": "顯示計時器，指令輸入"
-      }
+      "comment": "顯示計時器，指令輸入"
     },
     {
       "code": "Y≤0⇒atm→Y:Y<1⇒BY→Y:AY-1→Y:",
       "bytes": 24,
-      "comment": {
-        "en": "Set loop target",
-        "zh": "設定循環次數"
-      }
+      "comment": "設定循環次數"
     },
     {
       "code": "For 0→D To Y:Next:Goto 0",
       "bytes": 11,
-      "comment": {
-        "en": "Empty loop to time",
-        "zh": "空循環計時"
-      }
+      "comment": "空循環計時"
     }
   ],
-  "guide": {
-    "parameters": {
-      "en": [
-        "Y: Display timer, command input"
-      ],
-      "zh": [
-        "Y: 顯示計時器，指令輸入"
-      ]
-    },
-    "instructions": {
-      "en": [
-        "‼️ Calibrate variable A using a clock (empty loops per second)",
-        "Stopwatch mode: input 0 or any negative value to Y",
-        "Time K seconds: input K to Y"
-      ],
-      "zh": [
-        "‼️ 用時鐘校準變數A（每秒空循環次數）",
-        "秒錶模式：Y 輸入零或負數",
-        "計時K秒：Y 輸入 K"
-      ]
-    },
-    "examples": [
-      {
-        "title": {
-          "en": "Using as stopwatch",
-          "zh": "使用秒錶"
-        },
-        "steps": [
-          {
-            "en": "Input 0 to Y",
-            "zh": "Y 輸入 0"
-          },
-          {
-            "en": "Stopwatch starts",
-            "zh": "秒錶開始"
-          },
-          {
-            "en": "Stop the stopwatch with \"ON\"",
-            "zh": "按「ON」停止秒錶"
-          },
-          {
-            "en": "Re-enter the program to check the elapsed time.",
-            "zh": "返回程式查看秒錶"
-          }
-        ]
-      },
-      {
-        "title": {
-          "en": "Timing with timer",
-          "zh": "使用計時器"
-        },
-        "steps": [
-          {
-            "en": "Input 60 to Y (for 1 minute)",
-            "zh": "Y 輸入 60（1分鐘）"
-          },
-          {
-            "en": "Timer counts down",
-            "zh": "計時器倒數1分鐘"
-          },
-          {
-            "en": "Program will display when timer reaches 0",
-            "zh": "當計時完畢，程式會重新顯示"
-          }
-        ]
-      }
-    ]
-  },
-  "analysis": [
+  "usage": [
     {
-      "title": {
-        "en": "Empty loop to time",
-        "zh": "空循環計時"
-      },
-      "problem": {
-        "en": "Casio Fx-50FH II does not have a Real-Time Clock(RTC).",
-        "zh": "Casio Fx-50FH II 沒有實時時鐘(RTC)。"
-      },
-      "solution": {
-        "en": "Empty loop is constant time work. If calculator empty loops 50 times per second, we can manipulate the number of loops to time.",
-        "zh": "空循環是恆常時間工作。如果計算機空循環50次為一秒，我們可以操縱循環次數來計時。"
-      },
-      "steps": [
+      "title": "沖泡一分鐘",
+      "blocks": [
         {
-          "title": {
-            "en": "Empty loop",
-            "zh": "空循環"
-          },
-          "formula": "For 0→D To Y:Next",
-          "explanation": {
-            "en": "",
-            "zh": ""
-          }
+          "steps": [
+            "在 COMP 模式執行程式，等畫面提示輸入 Y。",
+            "準備好就輸入 `60`。約一分鐘後，畫面會重新顯示約 0 小時 1 分 0 秒，再提示輸入 Y。"
+          ]
+        },
+        "輸入 `1` 或以上按秒計。介乎 0 和 1 的正數按小時計，例如半分鐘可輸入 `30÷3600`。",
+        {
+          "note": "計時期間畫面沒有即時倒數。顯示用 °、′、″ 分隔小時、分鐘、秒。"
         }
+      ]
+    },
+    {
+      "title": "量度完成一件事要多久",
+      "blocks": [
+        "在 Y 輸入 `0` 或任意負數開始秒錶。完成時按 ON 中止，再執行程式，即可從首次顯示讀取經過時間。例如做了約 12 秒，讀數會接近 0 小時 0 分 12 秒。"
+      ]
+    },
+    {
+      "title": "用時鐘校準一分鐘",
+      "blocks": [
+        "輸入 `60`，用另一個時鐘量度由確認輸入至畫面重現的時間。若實測 62 秒，把首行的 `50→A` 改為約 `48.4→A`（50 × 60 ÷ 62），再測一次。"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "title": "計數機怎樣用循環量度時間？",
+      "blocks": [
+        "假設每秒能做約 50 次空循環，等 60 秒就要做約 3,000 次。程式以 A 記下每秒次數，從 D 等於 0 開始，跑到 50 × 60 − 1。",
+        {
+          "code": "For 0→D To Y:Next",
+          "explanation": "循環沒有額外工作，只逐次增加 D。重新執行時，程式先把保留的 D 除以 A 換成秒，再除以 3,600 換成小時，最後以時、分、秒顯示。"
+        },
+        "秒錶模式用常數 atm 的數值 101,325 作為秒數上限，留下足夠時間讓你按 ON 停止。"
       ]
     }
   ]

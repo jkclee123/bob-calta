@@ -1,13 +1,7 @@
 {
   "id": "dice_roll",
-  "name": {
-    "en": "Dice Roll",
-    "zh": "骰盅"
-  },
-  "description": {
-    "en": "A dice rolling simulator that supports customizable dice count and die size, used for board games and probability experiments.",
-    "zh": "骰盅模擬器，支援自定骰子數量和面數，適合桌遊和概率實驗。"
-  },
+  "name": "骰盅",
+  "description": "骰盅模擬器，支援自定骰子數量和面數，適合桌遊和概率實驗。",
   "image": "/images/programs/dice.png",
   "mode": "Comp",
   "memory": 213,
@@ -15,194 +9,102 @@
     {
       "code": "5→A:?→A:6→B:?→B:Lbl 0:Fix 0:0→M:",
       "bytes": 26,
-      "comment": {
-        "en": "Input dice count and die size",
-        "zh": "輸入骰子數量和面數"
-      }
+      "comment": "輸入骰子數量和面數"
     },
     {
       "code": "123456789→Y:Rnd(Y₁₀^(A-9)-.5→Y:",
       "bytes": 25,
-      "comment": {
-        "en": "Set up \"Re-roll All\" command",
-        "zh": "設定「重擲全部」指令"
-      }
+      "comment": "設定「重擲全部」指令"
     },
     {
       "code": "Lbl 5:Fix 0:While Y:Rnd(.1Y-.5→X:A-Y+10X→D:X→Y:(D<0)+(D>A-1⇒Goto 5:",
       "bytes": 49,
-      "comment": {
-        "en": "Retrieve re-roll position",
-        "zh": "讀取重擲位置"
-      }
+      "comment": "讀取重擲位置"
     },
     {
       "code": "M<₁₀^(A-1⇒Goto 6:M₁₀^(-D:Rnd(Ans-10Rnd(.1Ans-.5)-.5:Ans₁₀^(DM⁻:",
       "bytes": 37,
-      "comment": {
-        "en": "Remove current die",
-        "zh": "移除原有骰子"
-      }
+      "comment": "移除原有骰子"
     },
     {
       "code": "Lbl 6:Rnd(10³Ran#÷Rnd(10³÷B-.5)+.5→X:X>B⇒Goto 6:X₁₀^(DM⁺:WhileEnd:",
       "bytes": 39,
-      "comment": {
-        "en": "Add new die",
-        "zh": "加入新骰子"
-      }
+      "comment": "加入新骰子"
     },
     {
       "code": "Lbl 9:Norm 2:M→Y:?→Y:(Y<0)+(Y=M⇒Goto 9:Y=0⇒Goto 0:Goto 5",
       "bytes": 37,
-      "comment": {
-        "en": "Display current dice, command input",
-        "zh": "顯示所有骰子，指令輸入"
-      }
+      "comment": "顯示所有骰子，指令輸入"
     }
   ],
-  "guide": {
-    "parameters": {
-      "en": [
-        "A: Dice count (default: 5)",
-        "B: Die size (default: 6)",
-        "Y: Display current dice, command input"
-      ],
-      "zh": [
-        "A: 骰子數量 (預設: 5粒)",
-        "B: 骰子面數 (預設: 6面)",
-        "Y: 顯示所有骰子，指令輸入"
-      ]
-    },
-    "instructions": {
-      "en": [
-        "Set dice count to K: input K to A",
-        "Set die size to K: input K to B",
-        "All current dice are displayed in Y",
-        "Re-roll specific dice: input positions to Y",
-        "Re-roll all dice: input 0 to Y",
-        "Positions are ordered from left to right: 1 2 3 4 5 6 7 8 9"
-      ],
-      "zh": [
-        "設置骰子數量為K：A 輸入 K",
-        "設置骰子面數為K：B 輸入 K",
-        "現有骰子會顯示在Y",
-        "重擲特定骰子：Y 輸入位置",
-        "位置由左至右：1 2 3 4 5 6 7 8 9",
-        "重擲所有骰子：Y 輸入 0"
-      ]
-    },
-    "examples": [
-      {
-        "title": {
-          "en": "Re-roll specific dice",
-          "zh": "重擲特定骰子"
-        },
-        "steps": [
-          {
-            "en": "Y displays: 24136",
-            "zh": "Y 顯示：24136"
-          },
-          {
-            "en": "Input 24 to Y",
-            "zh": "Y 輸入 24"
-          },
-          {
-            "en": "Program re-rolls positions 2 and 4 (Dice of value 4 and 3)",
-            "zh": "重擲位置 2 和 4 (骰面值 4 和 3)"
-          },
-          {
-            "en": "Y displays: 22156 (positions 1, 3 and 5 are kept)",
-            "zh": "Y 顯示：22156 (位置 1， 3 和 5 保持不變)"
-          }
-        ]
-      },
-      {
-        "title": {
-          "en": "Re-roll all dice",
-          "zh": "重擲所有骰子"
-        },
-        "steps": [
-          {
-            "en": "Y displays: 24136",
-            "zh": "Y 顯示：24136"
-          },
-          {
-            "en": "Input 0 to Y",
-            "zh": "Y 輸入 0"
-          },
-          {
-            "en": "Program re-rolls all dice",
-            "zh": "重擲所有骰子"
-          },
-          {
-            "en": "Y displays: 56241",
-            "zh": "Y 顯示：56241"
-          }
-        ]
-      }
-    ]
-  },
-  "analysis": [
+  "usage": [
     {
-      "title": {
-        "en": "Equal Probability Random Number Generation",
-        "zh": "生成同等概率的隨機數"
-      },
-      "problem": {
-        "en": "The built-in random number generator outputs values from 0 to 0.999 (1000 discrete outcomes), which sometimes cannot be evenly divided by the die size.",
-        "zh": "Casio Fx-50FH II 內置的隨機數生成器範圍是0到0.999，1000個結果有時無法被骰子面數等分。"
-      },
-      "solution": {
-        "en": "We have to calculate which outcomes should be discarded to ensure each die size has equal probability. As seen in the graph, using die size 6 as an example. The 4 outcomes from 0.996 to 0.999 are grouped into 7 and should be discarded.",
-        "zh": "我們要計算哪些結果應該被丟棄，以確保每個骰子面數都有相等的概率。圖中，以骰子面數6為例，0.996到0.999的4個結果被分組到7，應該被丟棄。"
-      },
-      "image": "/images/analysis/equal_probi_draw.png",
-      "steps": [
+      "title": "只重擲第 2 和第 4 粒骰",
+      "blocks": [
         {
-          "title": {
-            "en": "Example: Die size 6",
-            "zh": "例子：骰子面數6"
-          },
-          "formula": "1000 ÷ 6 = 166.67",
-          "explanation": {
-            "en": "1000 outcomes cannot be equally divided by die size 6. The die sides would have different probabilities.",
-            "zh": "1000個結果無法被骰子面數6等分，骰子面會有不相同的概率。"
-          }
+          "steps": [
+            "開程式時在 A 輸入 `5`、在 B 輸入 `6`，用五粒六面骰。這兩個也是預設值。",
+            "假設 Y 顯示 24136。由左向右數，第 2 粒是 4，第 4 粒是 3。在 Y 輸入 `24`，每個數字代表一個位置。",
+            "假設新畫面是 22156。第 2 粒擲到 2，第 4 粒擲到 5，其餘三粒仍是 2、1、6。"
+          ]
         },
         {
-          "title": {
-            "en": "Maximum equal probability outcomes",
-            "zh": "計算有效範圍"
-          },
-          "formula": "floor(1000 ÷ 6) = 166",
-          "explanation": {
-            "en": "This calculates the maximum number of outcomes for each die side to have equal probability. For die size 6, the maximum number of equal probability outcomes is 166.",
-            "zh": "這計算出每個骰子面數最多可以有多少個結果，以確保每個骰子面數都有相等的概率。對於骰子面數6，每面最多分得166個結果。"
-          }
-        },
-        {
-          "title": {
-            "en": "Group random number outcomes",
-            "zh": "將隨機數結果分組"
-          },
-          "formula": "ceil(1000 • Ran# ÷ 166)",
-          "explanation": {
-            "en": "This formula groups the random number outcomes into groups of 1 to 7. Each group has 166 outcomes, except the last group 7 which has 4 outcomes from 0.996 to 0.999. They are excess outcomes to be discarded.",
-            "zh": "這公式將隨機數結果分為1至7組，每組有166個結果，除了最後一組7，有4個結果0.996到0.999。它們是過剩的結果，需要被丟棄。"
-          }
-        },
-        {
-          "title": {
-            "en": "Reject group greater than die size",
-            "zh": "拒絕大於骰子面數的組"
-          },
-          "formula": "X>B⇒Goto 6:",
-          "explanation": {
-            "en": "When we get a group that is greater than the number of sides, we need to reject it and try again.",
-            "zh": "當我們得到大於骰子面數的組，需要拒絕並重試。"
-          }
+          "display": "24136 → 22156",
+          "caption": "輸入 `24` 後，只有第 2 和第 4 粒骰重新擲過。"
         }
+      ]
+    },
+    {
+      "title": "換一手骰或改設定",
+      "blocks": [
+        "在 Y 輸入 `0` 即可重擲全部。若要改用三粒八面骰，重新執行程式，在 A 輸入 `3`、在 B 輸入 `8`。",
+        {
+          "note": "骰數和面數各用 1 至 9 的整數，每粒骰佔一個數位。如果指令剛好等於畫面上的點數，程式會再次詢問。要重擲多個位置時，可調換指令中位置數字的次序。"
+        }
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "title": "為甚麼六面骰有時要多擲一次？",
+      "blocks": [
+        "內置亂數 Ran# 可產生由 0.000 至 0.999 的 1,000 個值。六面骰平均每面分到 166 個值後，還有 4 個值剩下。",
+        {
+          "table": {
+            "headers": [
+              "亂數範圍",
+              "程式怎樣處理"
+            ],
+            "rows": [
+              [
+                "0.000 至 0.165",
+                "算作第 1 面，共 166 個值"
+              ],
+              [
+                "0.166 至 0.331",
+                "算作第 2 面，共 166 個值"
+              ],
+              [
+                "0.332 至 0.995",
+                "等分給第 3 至第 6 面，各有 166 個值"
+              ],
+              [
+                "0.996 至 0.999",
+                "落入第 7 組，重新取亂數"
+              ]
+            ]
+          }
+        },
+        {
+          "code": "X>B⇒Goto 6:",
+          "explanation": "B 是面數。只接受組別 X 不大於 B 的結果，讓各面有相同機會。"
+        }
+      ]
+    },
+    {
+      "title": "怎樣只換一粒骰？",
+      "blocks": [
+        "程式把整手骰存成一個整數。以 24136 為例，第 2 粒的 4 在千位。先減去 4,000，再加上新點數 2 乘 1,000，就得到 22136。其他位置依照同一方法處理。"
       ]
     }
   ]

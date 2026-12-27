@@ -1,343 +1,172 @@
 {
   "id": "pokemon_casio",
-  "name": {
-    "en": "Pokemon Casio",
-    "zh": "寵物小精靈對戰模擬器"
-  },
-  "description": {
-    "en": "A Pokémon battle assistant program for calculating damage, rolling move accuracy, and tracking HP. Supports stat level modifiers, critical hits, multi-hit moves, and status condition probability.",
-    "zh": "寵物小精靈對戰輔助程式，計算傷害、判定招式命中率和追蹤生命值。支援能力等級修正、會心一擊、多段攻擊和狀態異常機率。"
-  },
+  "name": "寵物小精靈對戰模擬器",
+  "description": "寵物小精靈對戰輔助程式，計算傷害、判定招式命中率和追蹤生命值。支援能力等級修正、會心一擊、多段攻擊和狀態異常機率。",
   "image": "/images/programs/pokemon_casio.png",
   "mode": "REG Lin",
   "code": [
     {
       "code": "Lbl 0:Norm 2:100→M:?→M:Fix 0:M=13⇒Goto 1:M=100⇒Goto 5:M<0⇒Goto 8:M=99⇒Goto 9:",
       "bytes": 51,
-      "comment": {
-        "en": "Function Select Menu",
-        "zh": "功能選單"
-      }
+      "comment": "功能選單"
     },
     {
       "code": "M<1⇒100M→M:If M>100Ran#:Then Yeαh◢Else FuCkeD◢IfEnd:Goto 0:",
       "bytes": 38,
-      "comment": {
-        "en": "Roll for move accuracy or status condition probability",
-        "zh": "判定招式命中率或狀態異常機率"
-      }
+      "comment": "判定招式命中率或狀態異常機率"
     },
     {
       "code": "Lbl 1:1→A:?→A:3→B:?→B:(B-A+1)Ran#+A-.5:Ans◢Goto 0:",
       "bytes": 38,
-      "comment": {
-        "en": "Roll a number between 2 numbers (e.g. roll for number of turns to sleep)",
-        "zh": "在兩個數字之間隨機選取（例如：決定睡眠回合數）"
-      }
+      "comment": "在兩個數字之間隨機選取（例如：決定睡眠回合數）"
     },
     {
       "code": "Lbl 5:0,0;0DT:n→Y:?→Y:maxX→A:maxY→D:ClrStat:0,0;YDT:",
       "bytes": 35,
-      "comment": {
-        "en": "Input move's power",
-        "zh": "輸入招式威力"
-      }
+      "comment": "輸入招式威力"
     },
     {
       "code": "?→A:A,0;0DT:0→B:?→B:A(2+B(B>0→M:Rnd(M÷(2-B(B<0))-.5→X:Rnd(.5M-.5→C:",
       "bytes": 60,
-      "comment": {
-        "en": "Input attacking pokemon attack stats and attack level",
-        "zh": "輸入攻擊方攻擊力和攻擊等級"
-      }
+      "comment": "輸入攻擊方攻擊力和攻擊等級"
     },
     {
       "code": "?→D:0,D;0DT:0→B:?→B:.44Y→Y:D÷(2-B(B<0→M:",
       "bytes": 39,
-      "comment": {
-        "en": "Input defending pokemon defence stats and defence level",
-        "zh": "輸入防守方防禦力和防禦等級"
-      }
+      "comment": "輸入防守方防禦力和防禦等級"
     },
     {
       "code": "X÷Rnd(M(2+B(B>0))-.5:Rnd(YAns+1.5→A:C÷Rnd(2M-.5:Rnd(YAns+1.5:Rnd(1.5Ans-.5→B:",
       "bytes": 56,
-      "comment": {
-        "en": "Calculate A/D ratio for normal and critical hit",
-        "zh": "計算普通攻擊和會心一擊嘅攻防比"
-      }
+      "comment": "計算普通攻擊和會心一擊的基礎傷害"
     },
     {
       "code": "0→C:?→C:7C²÷48-16⁻¹C+24⁻¹-(C<0→Y:",
       "bytes": 31,
-      "comment": {
-        "en": "Input critical hit level",
-        "zh": "輸入會心一擊等級"
-      }
+      "comment": "輸入會心一擊等級"
     },
     {
       "code": "0→D:Lbl 6:Norm 2:D→X:?→X:Fix 0:X=1⇒Goto 7:X=D⇒Goto 6:Rnd(XA-.5→A:Rnd(XB-.5→B:Fix 1:.01D+10Rnd(X→D:Goto 6:",
       "bytes": 71,
-      "comment": {
-        "en": "Input damage modifier one by one",
-        "zh": "逐一輸入傷害修正值"
-      }
+      "comment": "逐一輸入傷害修正值"
     },
     {
       "code": "Lbl 7:1→M:?→M:Lbl 8:M<0⇒-M→M:0→D:",
       "bytes": 27,
-      "comment": {
-        "en": "Input number of hits",
-        "zh": "輸入攻擊次數"
-      }
+      "comment": "輸入攻擊次數"
     },
     {
       "code": "For M→M To 1 Step -1:A→X:If Y>Ran#:Then B→X:Cret◢IfEnd:D-Rnd(X(.15Ran#+.85)-.5→D:Next:",
       "bytes": 52,
-      "comment": {
-        "en": "Calculate each hit damage",
-        "zh": "計算每次攻擊傷害"
-      }
+      "comment": "計算每次攻擊傷害"
     },
     {
       "code": "Lbl 9:?→D:159→C:?→C:159→M:?→M:2(D<0)-1:C+Rnd(D+.5Ans→C:C<0⇒0→C:C>M⇒M→C:C◢100C÷M",
       "bytes": 71,
-      "comment": {
-        "en": "Input damage dealt, current health and max health",
-        "zh": "輸入傷害、當前生命值和最大生命值"
-      }
+      "comment": "輸入傷害、當前生命值和最大生命值"
     }
   ],
-  "guide": {
-    "parameters": {
-      "en": [
-        "Function Select Menu:",
-        "- M: Function select (default: 100 for damage calculation)",
-        "Move Accuracy / Status Roll:",
-        "- M: Accuracy percentage",
-        "Random Number Roll:",
-        "- A: Minimum value (default: 1)",
-        "- B: Maximum value (default: 3)",
-        "Damage Calculation:",
-        "- Y: Move power",
-        "- A: Attacking Pokémon's Atk or Sp.Atk stat",
-        "- B: Stat level modifier (-6 to +6, default: 0)",
-        "- D: Defending Pokémon's Def or Sp.Def stat",
-        "- C: Critical hit level (0-3, default: 0)",
-        "- X: Damage modifier (STAB, type effectiveness, etc.). Input 1 to finish",
-        "- M: Number of hits (default: 1)",
-        "HP Tracking:",
-        "- D: HP change (negative for damage, positive for healing)",
-        "- C: Current HP (default: 159)",
-        "- M: Max HP (default: 159)"
-      ],
-      "zh": [
-        "功能選單：",
-        "- M: 功能選擇（預設：100 進入傷害計算）",
-        "招式命中率／狀態異常機率：",
-        "- M: 命中率百分比",
-        "隨機數字：",
-        "- A: 最小值（預設：1）",
-        "- B: 最大值（預設：3）",
-        "傷害計算：",
-        "- Y: 招式威力",
-        "- A: 攻擊方攻擊力或特攻",
-        "- B: 能力等級修正（-6 至 +6，預設：0）",
-        "- D: 防守方防禦力或特防",
-        "- C: 會心一擊等級（0-3，預設：0）",
-        "- X: 傷害修正值（屬性一致加成、屬性相剋等），輸入 1 結束",
-        "- M: 攻擊次數（預設：1）",
-        "生命值追蹤：",
-        "- D: 生命值變化（負數為傷害，正數為回復）",
-        "- C: 當前生命值（預設：159）",
-        "- M: 最大生命值（預設：159）"
+  "usage": [
+    {
+      "title": "用十萬伏特打暴鯉龍，計出剩餘生命值",
+      "blocks": [
+        {
+          "steps": [
+            "在選單 M 輸入 `100`，或直接確認預設值。假設比卡超的特攻是 55，暴鯉龍的特防是 100，十萬伏特威力是 90。在 Y 輸入 `90`、在 A 輸入 `55`。",
+            "第一個 B 是攻擊方的能力等級，輸入 `0`。在 D 輸入 `100`，第二個 B 是防守方的能力等級，也輸入 `0`。有升降級時，輸入 −6 至 +6 的相應整數。",
+            "在 C 輸入 `0`，使用基本會心一擊機會。在 X 依次輸入 `1.5`（電屬性一致加成）、`4`（電對水和飛行各有兩倍加成），再輸入 `1` 結束倍率設定。",
+            "在 M 輸入 `1` 擲一次傷害。會心一擊時會顯示 `Cret`。程式接着進入生命值畫面，在 D 帶入負數總傷害。",
+            "假設 D 帶入 −120，確認這個值，再於 C 和 M 各輸入 `159`。程式先顯示剩下 39 點，再顯示約 25%。"
+          ]
+        },
+        {
+          "note": "B 預設為 0，攻擊次數預設為 1，目前和最大生命值預設為 159。若要套用同一倍率兩次，第二次請明確輸入倍率，畫面帶出的數字是上次輸入的記錄。"
+        }
       ]
     },
-    "instructions": {
-      "en": [
-        "Roll move accuracy: input accuracy to M (e.g. 95 for 95%, or 0.7 for 70%)",
-        "Roll status condition probability: input probability to M (e.g. 30 for 30%)",
-        "Roll random number between A and B: input 13 to M",
-        "Calculate damage: input 100 to M (or press EXE to use default)",
-        "Track HP directly: input 99 to M",
-        "Re-roll K hits with previous damage values: input -K to M",
-        "Critical hit rates by level: 0 = 1/24, 1 = 1/8, 2 = 1/2, 3 = always, negative = never",
-        "Damage modifiers: input each multiplier one at a time, input 1 to finish",
-        "After damage calculation, program flows to HP tracking automatically"
-      ],
-      "zh": [
-        "判定招式命中率：M 輸入命中率（例如 95 代表 95%，或 0.7 代表 70%）",
-        "判定狀態異常機率：M 輸入機率（例如 30 代表 30%）",
-        "在兩個數字之間隨機選取：M 輸入 13",
-        "計算傷害：M 輸入 100（或直接按 EXE 使用預設值）",
-        "直接追蹤生命值：M 輸入 99",
-        "以上次傷害值重新擲K次攻擊：M 輸入 -K",
-        "會心一擊等級機率：0 = 1/24、1 = 1/8、2 = 1/2、3 = 必定、負數 = 不會",
-        "傷害修正值：逐一輸入各修正倍率，輸入 1 結束",
-        "傷害計算結束後，程式會自動進入生命值追蹤"
+    {
+      "title": "判命中、擲回合數或直接扣血",
+      "blocks": [
+        {
+          "table": {
+            "headers": [
+              "想做甚麼",
+              "在選單 M 怎樣輸入"
+            ],
+            "rows": [
+              [
+                "判定打雷是否命中",
+                "輸入 `70` 或 `0.7`，均代表 70%。顯示 `Yeαh` 代表命中，顯示 `FuCkeD` 代表未命中。判定異常狀態是否觸發也可用同一方法。"
+              ],
+              [
+                "擲睡眠回合數",
+                "輸入 `13`，在 A 輸入下限 `1`、在 B 輸入上限 `3`，兩端都可以擲中。畫面若顯示 2，就記作睡眠兩回合。"
+              ],
+              [
+                "直接更新生命值",
+                "輸入 `99`。在 D 輸入 `-50` 表示受傷 50，輸入 `50` 表示回復 50。若 C 和 M 都輸入 `170`，受傷後會顯示 120 點、約 71%。"
+              ],
+              [
+                "沿用上次招式重擲五段傷害",
+                "完成一次傷害設定後，下次執行程式時在選單輸入 `-5`。每段重新判定會心和傷害浮動，最後以總傷害更新生命值。"
+              ]
+            ]
+          }
+        },
+        {
+          "note": "`13`、`99`、`100` 是選單指令。要判定 13% 或 99%，請輸入 `0.13` 或 `0.99`。100% 必定成功，毋須擲骰。"
+        }
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "title": "同一招為甚麼有時扣 120，有時扣更多？",
+      "blocks": [
+        "程式先算出普通和會心一擊兩種基礎傷害。普通傷害計入雙方的能力等級。會心一擊會保留攻擊方的升級和防守方的降級，略過攻擊方的降級和防守方的升級，再把算出的傷害乘 1.5。固定的 0.44 對應對戰等級 50。",
+        "以上面的十萬伏特為例，普通基礎傷害是 23。乘 1.5 後取整得 34，再乘 4 得 136。每段攻擊各抽一次約 85% 至 100% 的傷害倍率，再取整。假設這次抽到約 88.3%，136 乘以該倍率後取整就是 120。",
+        {
+          "table": {
+            "headers": [
+              "會心等級 C",
+              "會心一擊機率"
+            ],
+            "rows": [
+              [
+                "`-1`",
+                "不會出現會心一擊"
+              ],
+              [
+                "0",
+                "約 1/24（4.2%）"
+              ],
+              [
+                "1",
+                "1/8"
+              ],
+              [
+                "2",
+                "1/2"
+              ],
+              [
+                "3",
+                "必定會心"
+              ]
+            ]
+          }
+        },
+        "程式把亂數和會心門檻比較。等級 0 的門檻是 1/24，1,000 個可能的亂數中有 42 個低於它。等級 3 的門檻是 7/6，比所有可能的亂數都大，所以每次都會觸發。",
+        {
+          "code": "D-Rnd(X(.15Ran#+.85)-.5→D:",
+          "explanation": "每一段先選用普通或會心傷害 X，再乘亂數倍率並取整，從 D 扣去這一段的傷害。"
+        }
       ]
     },
-    "examples": [
-      {
-        "title": {
-          "en": "Move Accuracy Roll - Thunder",
-          "zh": "招式命中判定 - 打雷"
-        },
-        "steps": [
-          {
-            "en": "Input 70 to M (Thunder has 70% accuracy)",
-            "zh": "M 輸入 70（打雷命中率為70%）"
-          },
-          {
-            "en": "Program rolls random number and compares with 70%",
-            "zh": "程式擲隨機數並與70%比較"
-          },
-          {
-            "en": "Program displays: Yeαh (hit) or FuCkeD (miss)",
-            "zh": "程式顯示：Yeαh（命中）或 FuCkeD（未命中）"
-          }
-        ]
-      },
-      {
-        "title": {
-          "en": "Random Number Roll - Sleep Duration",
-          "zh": "隨機數字 - 睡眠回合數"
-        },
-        "steps": [
-          {
-            "en": "Input 13 to M to enter random number function",
-            "zh": "M 輸入 13 進入隨機數字功能"
-          },
-          {
-            "en": "Input 1 to A (minimum turns), or press EXE to use default",
-            "zh": "A 輸入 1（最少回合數），或按 EXE 使用預設值"
-          },
-          {
-            "en": "Input 3 to B (maximum turns), or press EXE to use default",
-            "zh": "B 輸入 3（最多回合數），或按 EXE 使用預設值"
-          },
-          {
-            "en": "Program displays: 2 (sleep lasts 2 turns)",
-            "zh": "程式顯示：2（睡眠持續2回合）"
-          }
-        ]
-      },
-      {
-        "title": {
-          "en": "Damage Calculation - Thunderbolt vs Gyarados",
-          "zh": "傷害計算 - 十萬伏特 對 暴鯉龍"
-        },
-        "steps": [
-          {
-            "en": "Input 100 to M (or press EXE) to enter damage calculation",
-            "zh": "M 輸入 100（或直接按 EXE）進入傷害計算"
-          },
-          {
-            "en": "Input 90 to Y (Thunderbolt has 90 base power)",
-            "zh": "Y 輸入 90（十萬伏特威力為90）"
-          },
-          {
-            "en": "Input 55 to A (Pikachu's Sp.Atk stat at Lv.50)",
-            "zh": "A 輸入 55（比卡超50級特攻值）"
-          },
-          {
-            "en": "Input 0 to B (no attack level modifier), or press EXE",
-            "zh": "B 輸入 0（無攻擊等級修正），或按 EXE"
-          },
-          {
-            "en": "Input 100 to D (Gyarados's Sp.Def stat at Lv.50)",
-            "zh": "D 輸入 100（暴鯉龍50級特防值）"
-          },
-          {
-            "en": "Input 0 to B (no defence level modifier), or press EXE",
-            "zh": "B 輸入 0（無防禦等級修正），或按 EXE"
-          },
-          {
-            "en": "Input 0 to C (no critical hit boost), or press EXE",
-            "zh": "C 輸入 0（無會心一擊加成），或按 EXE"
-          },
-          {
-            "en": "Input 1.5 to X (STAB: Pikachu is Electric-type)",
-            "zh": "X 輸入 1.5（屬性一致加成：比卡超為電屬性）"
-          },
-          {
-            "en": "Input 4 to X (super effective: Electric is 4x vs Water/Flying)",
-            "zh": "X 輸入 4（屬性相剋：電對水／飛行為4倍）"
-          },
-          {
-            "en": "Input 1 to X to finish entering modifiers",
-            "zh": "X 輸入 1 結束輸入修正值"
-          },
-          {
-            "en": "Input 1 to M (single hit), or press EXE",
-            "zh": "M 輸入 1（單次攻擊），或按 EXE"
-          },
-          {
-            "en": "Program displays Cret if critical hit occurs, then flows to HP tracking",
-            "zh": "若觸發會心一擊，程式顯示 Cret，然後進入生命值追蹤"
-          }
-        ]
-      },
-      {
-        "title": {
-          "en": "HP Tracking",
-          "zh": "生命值追蹤"
-        },
-        "steps": [
-          {
-            "en": "Input 99 to M to enter HP tracking directly",
-            "zh": "M 輸入 99 直接進入生命值追蹤"
-          },
-          {
-            "en": "Input -50 to D (took 50 damage)",
-            "zh": "D 輸入 -50（受到50點傷害）"
-          },
-          {
-            "en": "Input 170 to C (current HP)",
-            "zh": "C 輸入 170（當前生命值）"
-          },
-          {
-            "en": "Input 170 to M (max HP)",
-            "zh": "M 輸入 170（最大生命值）"
-          },
-          {
-            "en": "Program displays: 120 (remaining HP)",
-            "zh": "程式顯示：120（剩餘生命值）"
-          },
-          {
-            "en": "Program displays: 71 (HP percentage)",
-            "zh": "程式顯示：71（生命值百分比）"
-          }
-        ]
-      },
-      {
-        "title": {
-          "en": "Multi-hit Re-roll - Bullet Seed",
-          "zh": "多段攻擊重擲 - 種子機關槍"
-        },
-        "steps": [
-          {
-            "en": "After a previous damage calculation, A and B retain the damage values",
-            "zh": "完成傷害計算後，A 和 B 保留上次嘅傷害值"
-          },
-          {
-            "en": "Input -5 to M (re-roll 5 hits with previous damage values)",
-            "zh": "M 輸入 -5（以上次傷害值重新擲5次攻擊）"
-          },
-          {
-            "en": "Program rolls each hit with random damage variation (85%-100%)",
-            "zh": "程式為每次攻擊擲隨機傷害浮動（85%-100%）"
-          },
-          {
-            "en": "Program displays Cret for any critical hits",
-            "zh": "若觸發會心一擊，程式顯示 Cret"
-          },
-          {
-            "en": "Total damage is accumulated in D, then flows to HP tracking",
-            "zh": "總傷害累積在 D，然後進入生命值追蹤"
-          }
-        ]
-      }
-    ]
-  }
+    {
+      "title": "扣血和補血怎樣共用同一個畫面？",
+      "blocks": [
+        "程式把 D 的變化量加到目前生命值 C，再把結果限制在 0 至最大生命值 M。以 170 點為上限，有 160 點時回復 50，結果仍是 170 點，顯示 100%。"
+      ]
+    }
+  ]
 }

@@ -1,150 +1,82 @@
 {
   "id": "timer_with_counter",
-  "name": {
-    "en": "Timer with Counter",
-    "zh": "記數計時器"
-  },
-  "description": {
-    "en": "A timer with counter function.",
-    "zh": "帶有記數功能的計時器。"
-  },
+  "name": "記數計時器",
+  "description": "每次計時都會記下一輪，方便追蹤練習次數和每輪用時。",
   "image": "/images/programs/timer.png",
   "mode": "Comp",
   "code": [
     {
       "code": "50→A:3600→B:",
       "bytes": 12,
-      "comment": {
-        "en": "Set up constants",
-        "zh": "設定常數"
-      }
+      "comment": "設定常數"
     },
     {
       "code": "Lbl 0:D÷AB→X:M▫+X▫→Y:?→Y:",
       "bytes": 22,
-      "comment": {
-        "en": "Display counter and timer, command input",
-        "zh": "顯示記數器和計時器，指令輸入"
-      }
+      "comment": "顯示記數器和計時器，指令輸入"
     },
     {
       "code": "Y≤0⇒-Y-1→M:X⇒Y=M+X⇒X→Y:1M⁺:",
       "bytes": 26,
-      "comment": {
-        "en": "Increment counter",
-        "zh": "記數遞增"
-      }
+      "comment": "記數遞增"
     },
     {
       "code": "Y<1⇒BY→Y:AY-1→Y:",
       "bytes": 16,
-      "comment": {
-        "en": "Set loop target",
-        "zh": "設定循環次數"
-      }
+      "comment": "設定循環次數"
     },
     {
       "code": "For 0→D To Y:Next:Goto 0",
       "bytes": 11,
-      "comment": {
-        "en": "Empty loop to time",
-        "zh": "空循環計時"
-      }
+      "comment": "空循環計時"
     }
   ],
-  "guide": {
-    "parameters": {
-      "en": [
-        "Y: Display timer and counter, command input"
-      ],
-      "zh": [
-        "Y: 顯示計時器及記數器，指令輸入"
-      ]
-    },
-    "instructions": {
-      "en": [
-        "‼️ Calibrate variable A using a clock (empty loops per second)",
-        "Reset Counter: input 0 to Y",
-        "Set Counter to K: input -K to Y",
-        "Time K seconds: input K to Y"
-      ],
-      "zh": [
-        "‼️ 用時鐘校準變數A（每秒空循環次數）",
-        "重設記數器：Y 輸入零",
-        "設定記數器為K：Y 輸入 -K",
-        "計時K秒：Y 輸入 K"
-      ]
-    },
-    "examples": [
-      {
-        "title": {
-          "en": "Set counter to 3",
-          "zh": "設定記數器為3"
-        },
-        "steps": [
-          {
-            "en": "Input -3 to Y",
-            "zh": "Y 輸入 -3"
-          },
-          {
-            "en": "Counter is set to 3",
-            "zh": "記數器設定為3"
-          }
-        ]
-      },
-      {
-        "title": {
-          "en": "Timer",
-          "zh": "使用計時器"
-        },
-        "steps": [
-          {
-            "en": "Input 60 to Y (1 minute)",
-            "zh": "Y 輸入 60（1分鐘）"
-          },
-          {
-            "en": "Timer counts down",
-            "zh": "計時器倒數1分鐘"
-          },
-          {
-            "en": "Program will display when timer reaches 0",
-            "zh": "當計時完畢，程式會重新顯示"
-          },
-          {
-            "en": "Counter incremented by 1",
-            "zh": "記數器遞增"
-          }
-        ]
-      }
-    ]
-  },
-  "analysis": [
+  "usage": [
     {
-      "title": {
-        "en": "Empty loop to time",
-        "zh": "空循環計時"
-      },
-      "problem": {
-        "en": "Casio Fx-50FH II does not have a Real-Time Clock(RTC).",
-        "zh": "Casio Fx-50FH II 沒有實時時鐘(RTC)。"
-      },
-      "solution": {
-        "en": "Empty loop is constant time work. If calculator empty loops 50 times per second, we can manipulate the number of loops to time.",
-        "zh": "空循環是恆常時間工作。如果計算機空循環50次為一秒，我們可以操縱循環次數來計時。"
-      },
-      "steps": [
+      "title": "每做一輪練習就記一次",
+      "blocks": [
         {
-          "title": {
-            "en": "Empty loop",
-            "zh": "空循環"
-          },
-          "formula": "For 0→D To Y:Next",
-          "explanation": {
-            "en": "",
-            "zh": ""
-          }
+          "steps": [
+            "在 COMP 模式執行程式。每次提示輸入 Y 時，畫面會顯示 M 的次數及上一輪的時間。",
+            "開始新一組練習前，輸入 `0` 把次數歸零。",
+            "輸入 `60` 開始第一輪。約一分鐘後畫面重現，會顯示次數 1 和約 1 分鐘。下一輪再輸入 `60`，完成後可看到次數 2。"
+          ]
+        },
+        "如果已做了三輪，可輸入 `-3` 把 M 設為 3，再開始第四輪。輸入 `1` 或以上按秒計，介乎 0 和 1 的正數按小時計。",
+        {
+          "note": "次數在開始等候前已加一。中途按 ON 停止也會計作一輪。畫面在計時完結後才更新。"
         }
+      ]
+    },
+    {
+      "title": "沿用上一輪時間",
+      "blocks": [
+        "畫面上的次數和時間也是可重用的輸入。上一輪量得約 1 分鐘、次數為 1 時，可輸入 `M+X`，程式就沿用 X 儲存的時間。當上次時間非零，任何等於 M＋X 的輸入同樣會觸發這個功能。"
+      ]
+    },
+    {
+      "title": "用時鐘校準每輪長度",
+      "blocks": [
+        "以 `60` 測試一輪，用另一個時鐘量度由確認輸入至畫面重現的時間。若實測 62 秒，把首行的 `50→A` 改為約 `48.4→A`（50 × 60 ÷ 62），再測一次。"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "title": "為甚麼輸入負三會見到三？",
+      "blocks": [
+        "程式收到 `-3` 時先算 −(−3) − 1，把 2 放入 M。接着執行每次輸入都會經過的加一指令，M 就變成 3。輸入 `0` 則先存入 −1，再加一回到 0。",
+        {
+          "code": "Y≤0⇒-Y-1→M:X⇒Y=M+X⇒X→Y:1M⁺:",
+          "explanation": "先處理歸零或設定次數，再檢查是否沿用上次時間，最後把次數加一。"
+        }
+      ]
+    },
+    {
+      "title": "次數和時間怎樣各自得出？",
+      "blocks": [
+        "M 每輪加一，D 則在同一輪內由零反覆遞增。以 A 等於 50、輸入 `60` 為例，約 3,000 次空循環後，程式把 D 除以每秒次數及 3,600，將時數存入 X，並以時、分、秒顯示。"
       ]
     }
   ]
-} 
+}

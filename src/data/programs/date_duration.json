@@ -1,267 +1,116 @@
 {
   "id": "date_duration",
-  "name": {
-    "en": "Date Duration",
-    "zh": "日期差距"
-  },
-  "description": {
-    "en": "Calculate the number of days between two dates (excluding the end date).",
-    "zh": "計算兩個日期之間的日數（不包括結束日）。"
-  },
+  "name": "日期差距",
+  "description": "計算兩個日期之間的日數（不包括結束日）。",
   "image": "/images/programs/date_duration.png",
   "mode": "REG Lin",
   "code": [
     {
       "code": "?→X:?→Y:ClrStat:Deg:X,YDT:0→M:Fix 0:",
       "bytes": 24,
-      "comment": {
-        "en": "Input start date and end date",
-        "zh": "輸入開始日期及結束日期"
-      }
+      "comment": "輸入開始日期及結束日期"
     },
     {
       "code": "Rnd(G-.5+X₁₀^(-4→A:X-A₁₀^(4→X:",
       "bytes": 21,
-      "comment": {
-        "en": "Retrieve start date year",
-        "zh": "讀取開始日期年份"
-      }
+      "comment": "讀取開始日期年份"
     },
     {
       "code": "Rnd(G-.5+Y₁₀^(-4→B:Y-B₁₀^(4→Y:",
       "bytes": 21,
-      "comment": {
-        "en": "Retrieve end date year",
-        "zh": "讀取結束日期年份"
-      }
+      "comment": "讀取結束日期年份"
     },
     {
       "code": "0→C:X≥301⇒1→C:",
       "bytes": 14,
-      "comment": {
-        "en": "Check if start date is on or after 1st of March",
-        "zh": "檢查開始日期是否在3月1日之後"
-      }
+      "comment": "檢查開始日期是否在3月1日之後"
     },
     {
       "code": "For A→A To B-1:A+C:",
       "bytes": 13,
-      "comment": {
-        "en": "Loop from start date year to end date year",
-        "zh": "由開始年份至結束年份"
-      }
+      "comment": "由開始年份至結束年份"
     },
     {
       "code": "M+365+(sin(45Ans)=0)(sin(1.8Ans)≠0)+(0=sin(.45Ans→M:Next:",
       "bytes": 37,
-      "comment": {
-        "en": "Sum days in each year",
-        "zh": "總和每年日數"
-      }
+      "comment": "總和每年日數"
     },
     {
       "code": "Rnd(.01X-.5→C:Rnd(.01Y-.5→D:M-X+Y+100(C-D→M:",
       "bytes": 38,
-      "comment": {
-        "en": "Retrieve start date month and end date month",
-        "zh": "讀取開始月份及結束月份"
-      }
+      "comment": "讀取開始月份及結束月份"
     },
     {
       "code": "∑x→X:∑y→Y:",
       "bytes": 8,
-      "comment": {
-        "en": "Load start date and end date to input",
-        "zh": "載入開始日期及結束日期到輸入"
-      }
+      "comment": "載入開始日期及結束日期到輸入"
     },
     {
       "code": "1→A:If C>D:Then C→A:D→C:A→D:-1→A:IfEnd:",
       "bytes": 29,
-      "comment": {
-        "en": "Determine whether to add or subtract days",
-        "zh": "決定月份應向前或後移動"
-      }
+      "comment": "決定月份應向前或後移動"
     },
     {
       "code": "For C→C To D-1:",
       "bytes": 9,
-      "comment": {
-        "en": "Loop from start date month to end date month",
-        "zh": "由開始月份至結束月份"
-      }
+      "comment": "由開始月份至結束月份"
     },
     {
       "code": "If C≠2:Then M+A(31-(1=Abs(Abs(C-7.5)-2.5→M:",
       "bytes": 31,
-      "comment": {
-        "en": "Add or subtract days in each month (except February)",
-        "zh": "加或減每月日數（除2月）"
-      }
+      "comment": "加或減每月日數（除2月）"
     },
     {
       "code": "Else M+A(28+(sin(45B)=0)(sin(1.8B)≠0)+(0=sin(.45B→M:IfEnd:",
       "bytes": 41,
-      "comment": {
-        "en": "Special handling: Add or subtract days in February",
-        "zh": "特別處理：加或減2月日數"
-      }
+      "comment": "特別處理：加或減2月日數"
     },
     {
       "code": "Next:Norm 2:M",
       "bytes": 6,
-      "comment": {
-        "en": "Display result",
-        "zh": "顯示結果"
-      }
+      "comment": "顯示結果"
     }
   ],
-  "guide": {
-    "parameters": {
-      "en": [
-        "X: Start date (yyyyMMdd)",
-        "Y: End date (yyyyMMdd)",
-        "M: Sum of days between two dates (excluding end date)"
-      ],
-      "zh": [
-        "X: 開始日期 (yyyyMMdd)",
-        "Y: 結束日期 (yyyyMMdd)",
-        "M: 日期差距（不包括結束日）"
-      ]
-    },
-    "instructions": {
-      "en": [
-        "Enter start date X in format yyyyMMdd",
-        "Enter end date Y in format yyyyMMdd"
-      ],
-      "zh": [
-        "輸入開始日期 X，格式 yyyyMMdd",
-        "輸入結束日期 Y，格式 yyyyMMdd"
-      ]
-    },
-    "examples": [
-      {
-        "title": {
-          "en": "Calculate days between dates",
-          "zh": "計算日期間天數"
-        },
-        "steps": [
-          {
-            "en": "Input X = 20240415 (April 15, 2024)",
-            "zh": "X 輸入 20240415（2024年4月15日）"
-          },
-          {
-            "en": "Input Y = 20250609 (June 9, 2025)",
-            "zh": "Y 輸入 20250609（2025年6月9日）"
-          },
-          {
-            "en": "Result: M = 420 days",
-            "zh": "結果：M 420日"
-          }
-        ]
-      }
-    ]
-  },
-  "analysis": [
+  "usage": [
     {
-      "title": {
-        "en": "Leap Year Check",
-        "zh": "檢查閏年"
-      },
-      "problem": {
-        "en": "A leap year occurs when a year is divisible by 4, with the exception that years divisible by 100 are not leap years unless they are also divisible by 400. Casio Fx-50FH II does not have a modulo operator, it cannot efficiently check for divisibility by 4, 100, and 400.",
-        "zh": "閏年是指可以被4整除，但不可以被100整除，除非可以被400整除嘅年份。Casio Fx-50FH II 沒有餘數運算，無法有效地檢查4、100和400的整除性。"
-      },
-      "solution": {
-        "en": "Use sine functions instead of modulo operator. As seen in the graph, the blue statement is true when x is a multiple of 4, the red statement is true when x is a multiple of 100, the green statement is true when x is a multiple of 400.",
-        "zh": "我們可以用 sine 函數來檢查4、100和400的整除性。圖中，藍語句在4的倍數處為真，紅語句在100的倍數處為真，綠語句在400的倍數處為真。"
-      },
-      "image": "/images/analysis/leap_year_graph.png",
-      "steps": [
+      "title": "這份合約為期多少天？",
+      "blocks": [
+        "合約由 2024 年 4 月 15 日起，到 2025 年 6 月 9 日終止。要計算由生效日起至終止日前一日的日數，可直接輸入兩個日期。",
         {
-          "title": {
-            "en": "Condition 1: Divisible by 4",
-            "zh": "條件一：被 4 整除"
-          },
-          "formula": "sin(45°x) = 0",
-          "explanation": {
-            "en": "sin(45x) = 0 when x is a multiple of 4.",
-            "zh": "當x是4的倍數時，sin(45x) = 0。"
-          }
+          "steps": [
+            "在 REG Lin 模式執行程式，按 X 提示輸入 `20240415`。",
+            "按 Y 提示輸入 `20250609`。",
+            "畫面和變數 M 都會得出 420 日。兩個日期相同時，結果是 0 日。"
+          ]
         },
         {
-          "title": {
-            "en": "Condition 2: NOT Divisible by 100",
-            "zh": "條件二：不被 100 整除"
-          },
-          "formula": "sin(1.8°x) ≠ 0",
-          "explanation": {
-            "en": "sin(1.8x) ≠ 0 when x is a not multiple of 100.",
-            "zh": "當x不是100的倍數時，sin(1.8x) ≠ 0。"
-          }
-        },
-        {
-          "title": {
-            "en": "Condition 3: Divisible by 400",
-            "zh": "條件三：被 400 整除"
-          },
-          "formula": "sin(0.45°x) = 0",
-          "explanation": {
-            "en": "sin(0.45x) = 0 when x is a multiple of 400.",
-            "zh": "當x是400的倍數時，sin(0.45x) = 0。"
-          }
-        },
-        {
-          "title": {
-            "en": "Putting All Conditions Together",
-            "zh": "組合所有條件"
-          },
-          "formula": "([Condition 1] AND [Condition 2]) OR [Condition 3]",
-          "explanation": {
-            "en": "Putting all conditions into a logic statement gives us the leap year checking formula.",
-            "zh": "將所有條件組合成一條邏輯陳述，就得到閏年檢查公式。"
-          }
-        },
-        {
-          "title": {
-            "en": "Leap Year Checking Formula",
-            "zh": "閏年檢查公式"
-          },
-          "formula": "(sin(45x) = 0)(sin(1.8x) ≠ 0) + (sin(0.45x) = 0)",
-          "explanation": {
-            "en": "",
-            "zh": ""
-          }
+          "note": "用「四位年、兩位月、兩位日」輸入，月日不足兩位要補零。請用有效的公曆日期，較早的日期放在 X。程式會清除原有的統計資料。"
         }
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "title": "跨年時，怎樣避免重複計算日子？",
+      "blocks": [
+        "程式先拆出年、月、日，再由開始日期跨整年。例子由 2024 年 4 月 15 日移到 2025 年 4 月 15 日，整段是 365 日，因為 2024 年的 2 月 29 日已經過去。之後由 4 月 15 日推到 6 月 15 日，加上 4 月及 5 月共 61 日，再退回 6 月 9 日，減 6 日。",
+        {
+          "display": "365 + 30 + 31 − 6 = 420",
+          "caption": "先跨年，再調整月份及日號"
+        },
+        "開始日期在 3 月 1 日或之後時，每個整年要看下一年的 2 月。調整月份時則以結束年份的 2 月為準。程式也會按月份先後決定加減方向。"
       ]
     },
     {
-      "title": {
-        "en": "Filter Months with 30 Days",
-        "zh": "計算有30天的月份"
-      },
-      "problem": {
-        "en": "There are 4 months with 30 days in a year, April, June, September and November. Using if statements to check would use a lot of memory.",
-        "zh": "一年有4個月有30天，四月、六月、九月和十一月，使用if語句來檢查佔用很多記憶體。"
-      },
-      "solution": {
-        "en": "We can use a single statement to filter months with 30 days. As seen in the graph, the function intersects with y = 1 at x = 4, x = 6, x = 9 and x = 11.",
-        "zh": "我們可以用一條語句來檢查哪個月份有30天。圖中，函數在x = 4、x = 6、x = 9和x = 11處與y = 1相交。"
-      },
-      "image": "/images/analysis/days_in_month.png",
-      "steps": [
+      "title": "怎樣分辨 30 日的月份和閏年？",
+      "blocks": [
+        "除 2 月外，程式由 31 日起計。4、6、9、11 月跟 7.5 的距離是 1.5 或 3.5，再減 2.5 後的絕對值恰好是 1，所以這四個月各減 1 日。以 4 月為例，先得 3.5，再得 1。",
         {
-          "title": {
-            "en": "Filter Statement",
-            "zh": "過濾語句"
-          },
-          "formula": "||x - 7.5|-2.5| = 1",
-          "explanation": {
-            "en": "When x is 4, 6, 9 or 11, LHS equals 1. When substituting x with months with 30 days, the statement is true.",
-            "zh": "當x是4、6、9或11時，公式等於1。當x是30天的月份時，語句為真。"
-          }
-        }
+          "code": "sin(45n)、sin(1.8n)、sin(0.45n)",
+          "explanation": "程式切到度數模式，利用正弦值每隔 180° 便等於零，分別檢查年份 n 是否可被 4、100、400 整除。"
+        },
+        "可被 4 整除而不可被 100 整除，或可被 400 整除，2 月就由 28 日加到 29 日。例如 1900 年沒有額外一天，2000 年有。輸入 `20000228` 和 `20000301` 會得 2 日。"
       ]
-}
+    }
   ]
-} 
+}

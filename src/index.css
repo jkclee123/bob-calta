@@ -44,7 +44,6 @@ code,
 
 /* Specific styling for superscript and subscript in code */
 .symbol-display,
-.line-code code,
 .code-text {
   /* Ensure proper Unicode rendering */
   unicode-bidi: embed;

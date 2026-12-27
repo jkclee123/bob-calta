@@ -1,821 +1,506 @@
 {
   "categories": {
     "control_flow": {
-      "name": {
-        "en": "Control Flow",
-        "zh": "控制流程"
-      },
+      "name": "控制流程",
       "symbols": [
         {
           "symbol": "?",
-          "description": {
-            "en": "Input prompt - displays '{variable}?' and assigns input value to a variable",
-            "zh": "輸入提示符 - 顯示輸入提示符 \"{變量}?\" 並將輸入的數值賦給一個變量"
-          },
+          "description": "輸入提示符 - 顯示輸入提示符 \"{變量}?\" 並將輸入的數值賦給一個變量",
           "howToType": "SHIFT 3 1"
         },
         {
           "symbol": "→",
-          "description": {
-            "en": "Variable assignment - assigns the value obtained by the element on the left to the variable on the right",
-            "zh": "變量賦值 - 將由左側元素求得的數值賦給右側的變量"
-          },
+          "description": "變量賦值 - 將由左側元素求得的數值賦給右側的變量",
           "howToType": "SHIFT 3 2 / SHIFT RCL"
         },
         {
           "symbol": ":",
-          "description": {
-            "en": "Separator code - separates statements without stopping program execution",
-            "zh": "分割碼 - 分割語句，不停止程序的執行"
-          },
+          "description": "分割碼 - 分割語句，不停止程序的執行",
           "howToType": "SHIFT 3 3 / EXE"
         },
         {
           "symbol": "◢",
-          "description": {
-            "en": "Output command - pauses program execution and displays result (Disp symbol appears)",
-            "zh": "輸出指令 - 暫停程式的執行並顯示現在的執行結果（Disp 符號會出現）"
-          },
+          "description": "輸出指令 - 暫停程式的執行並顯示現在的執行結果（Disp 符號會出現）",
           "howToType": "SHIFT 3 4"
         },
         {
           "symbol": "⇒",
-          "description": {
-            "en": "Conditional branching command used with relational operators. Executes statement1 if condition is true, skips if false",
-            "zh": "與關係運算符一起使用的條件分枝指令。若條件為真則執行語句1，若為假則跳過"
-          },
+          "description": "與關係運算符一起使用的條件分枝指令。若條件為真則執行語句1，若為假則跳過",
           "howToType": "SHIFT 3 ▶ 1"
         },
         {
           "symbol": "Goto",
-          "description": {
-            "en": "Unconditional jump to corresponding Lbl n (n = 0 to 9)",
-            "zh": "無條件跳轉到相應的標籤 n（n = 0 至 9）"
-          },
+          "description": "無條件跳轉到相應的標籤 n（n = 0 至 9）",
           "howToType": "SHIFT 3 ▶ ▶ ▶ 1"
         },
         {
           "symbol": "Lbl",
-          "description": {
-            "en": "Label definition for Goto and loops (n = 0 to 9)",
-            "zh": "Goto 和循環的標籤定義（n = 0 至 9）"
-          },
+          "description": "Goto 和循環的標籤定義（n = 0 至 9）",
           "howToType": "SHIFT 3 ▶ ▶ ▶ 2"
         },
         {
           "symbol": "While",
-          "description": {
-            "en": "Repeats statements while conditional expression is true (non-zero)",
-            "zh": "當條件表達式為真（非零）時，反覆執行語句"
-          },
+          "description": "當條件表達式為真（非零）時，反覆執行語句",
           "howToType": "SHIFT 3 ▶ ▶ ▶ ▶ 1"
         },
         {
           "symbol": "WhileEnd",
-          "description": {
-            "en": "End of a While loop - execution jumps here when condition becomes false",
-            "zh": "While 循環的結束 - 當條件變為假時跳轉到此處"
-          },
+          "description": "While 循環的結束 - 當條件變為假時跳轉到此處",
           "howToType": "SHIFT 3 ▶ ▶ ▶ ▶ 2"
         },
         {
           "symbol": "For",
-          "description": {
-            "en": "Start of For loop - repeats as control variable increments from start to end value",
-            "zh": "For 循環的開始 - 控制變量從開始值增量到結束值時反覆執行"
-          },
+          "description": "For 循環的開始 - 控制變量從開始值增量到結束值時反覆執行",
           "howToType": "SHIFT 3 ◀ ◀ ◀ 1"
         },
         {
           "symbol": "To",
-          "description": {
-            "en": "Used in For loops to specify the ending value",
-            "zh": "在 For 循環中指定結束值"
-          },
+          "description": "在 For 循環中指定結束值",
           "howToType": "SHIFT 3 ◀ ◀ ◀ 2"
         },
         {
           "symbol": "Step",
-          "description": {
-            "en": "Used in For loops to specify the increment step amount",
-            "zh": "在 For 循環中指定增量步數"
-          },
+          "description": "在 For 循環中指定增量步數",
           "howToType": "SHIFT 3 ◀ ◀ ◀ 3"
         },
         {
           "symbol": "Next",
-          "description": {
-            "en": "End of For loop - increments control variable and checks condition",
-            "zh": "For 循環的結束 - 增量控制變量並檢查條件"
-          },
+          "description": "For 循環的結束 - 增量控制變量並檢查條件",
           "howToType": "SHIFT 3 ◀ ◀ ◀ ◀ 1"
         },
         {
           "symbol": "Break",
-          "description": {
-            "en": "Forces break in For or While loop, jumps to next command (used in Then statements)",
-            "zh": "強制中斷 For 或 While 循環，跳至下一個指令（通常用在 Then 語句中）"
-          },
+          "description": "強制中斷 For 或 While 循環，跳至下一個指令（通常用在 Then 語句中）",
           "howToType": "SHIFT 3 ◀ ◀ ◀ ◀ 2"
         },
         {
           "symbol": "If",
-          "description": {
-            "en": "Controls program execution branching based on conditional expression (true/false)",
-            "zh": "根據條件表達式（真/假）控制程式執行分歧"
-          },
+          "description": "根據條件表達式（真/假）控制程式執行分歧",
           "howToType": "SHIFT 3 ◀ 1"
         },
         {
           "symbol": "Then",
-          "description": {
-            "en": "Must accompany If - marks statements executed when If condition is true",
-            "zh": "必須與 If 配對使用 - 標記當 If 條件為真時執行的語句"
-          },
+          "description": "必須與 If 配對使用 - 標記當 If 條件為真時執行的語句",
           "howToType": "SHIFT 3 ◀ 2"
         },
         {
           "symbol": "Else",
-          "description": {
-            "en": "Optional - marks statements executed when If condition is false",
-            "zh": "可選 - 標記當 If 條件為假時執行的語句"
-          },
+          "description": "可選 - 標記當 If 條件為假時執行的語句",
           "howToType": "SHIFT 3 ◀ ◀ 1"
         },
         {
           "symbol": "IfEnd",
-          "description": {
-            "en": "Required - marks end of If statement block, prevents unexpected execution results",
-            "zh": "必需 - 標記 If 語句塊的結束，防止意想不到的執行結果"
-          },
+          "description": "必需 - 標記 If 語句塊的結束，防止意想不到的執行結果",
           "howToType": "SHIFT 3 ◀ ◀ 2"
         }
       ]
     },
     "comparison": {
-      "name": {
-        "en": "Comparison Operators",
-        "zh": "比較運算符"
-      },
+      "name": "比較運算符",
       "symbols": [
         {
           "symbol": "=",
-          "description": {
-            "en": "Equality comparison operator",
-            "zh": "等於比較運算符"
-          },
+          "description": "等於比較運算符",
           "howToType": "SHIFT 3 ▶ 2"
         },
         {
           "symbol": "≠",
-          "description": {
-            "en": "Not-equal comparison operator",
-            "zh": "不等於比較運算符"
-          },
+          "description": "不等於比較運算符",
           "howToType": "SHIFT 3 ▶ 3"
         },
         {
           "symbol": ">",
-          "description": {
-            "en": "Greater-than comparison operator",
-            "zh": "大於比較運算符"
-          },
+          "description": "大於比較運算符",
           "howToType": "SHIFT 3 ▶ ▶ 1"
         },
         {
           "symbol": "<",
-          "description": {
-            "en": "Less-than comparison operator",
-            "zh": "小於比較運算符"
-          },
+          "description": "小於比較運算符",
           "howToType": "SHIFT 3 ▶ ▶ 2"
         },
         {
           "symbol": "≥",
-          "description": {
-            "en": "Greater-than-or-equal comparison operator",
-            "zh": "大於等於比較運算符"
-          },
+          "description": "大於等於比較運算符",
           "howToType": "SHIFT 3 ▶ ▶ 3"
         },
         {
           "symbol": "≤",
-          "description": {
-            "en": "Less-than-or-equal comparison operator",
-            "zh": "小於等於比較運算符"
-          },
+          "description": "小於等於比較運算符",
           "howToType": "SHIFT 3 ▶ ▶ 4"
         }
       ]
     },
     "mathematics": {
-      "name": {
-        "en": "Mathematical Functions",
-        "zh": "數學函數"
-      },
+      "name": "數學函數",
       "symbols": [
         {
           "symbol": "⁻¹",
-          "description": {
-            "en": "Superscript -1, used for reciprocal or inverse functions (x⁻¹)",
-            "zh": "上標 -1，用於倒數或反函數 (x⁻¹)"
-          },
+          "description": "上標 -1，用於倒數或反函數 (x⁻¹)",
           "howToType": "x⁻¹"
         },
         {
           "symbol": "!",
-          "description": {
-            "en": "Factorial operator",
-            "zh": "階乘運算符"
-          },
+          "description": "階乘運算符",
           "howToType": "SHIFT x⁻¹"
         },
         {
           "symbol": "²",
-          "description": {
-            "en": "Superscript 2 (square)",
-            "zh": "上標 2（平方）"
-          },
+          "description": "上標 2（平方）",
           "howToType": "x²"
         },
         {
           "symbol": "³",
-          "description": {
-            "en": "Superscript 3 (cube)",
-            "zh": "上標 3（立方）"
-          },
+          "description": "上標 3（立方）",
           "howToType": "x³"
         },
         {
           "symbol": "√(",
-          "description": {
-            "en": "Square-root function (prefix)",
-            "zh": "平方根函數（前綴）"
-          },
+          "description": "平方根函數（前綴）",
           "howToType": "√"
         },
         {
           "symbol": "^(",
-          "description": {
-            "en": "Power function (f^(g) = f to the gth power)",
-            "zh": "冪函數 (f^(g) = f 的 g 次方)"
-          },
+          "description": "冪函數 (f^(g) = f 的 g 次方)",
           "howToType": "^"
         },
         {
           "symbol": "log(",
-          "description": {
-            "en": "Base-10 logarithm",
-            "zh": "以 10 為底的對數"
-          },
+          "description": "以 10 為底的對數",
           "howToType": "log"
         },
         {
           "symbol": "₁₀^(",
-          "description": {
-            "en": "10 to the x power",
-            "zh": "10 的 x 次方"
-          },
+          "description": "10 的 x 次方",
           "howToType": "SHIFT log"
         },
         {
           "symbol": "ln(",
-          "description": {
-            "en": "Natural logarithm (base e)",
-            "zh": "自然對數（以 e 為底）"
-          },
+          "description": "自然對數（以 e 為底）",
           "howToType": "ln"
         },
         {
           "symbol": "e^(",
-          "description": {
-            "en": "Exponential function (e to the x)",
-            "zh": "指數函數（e 的 x 次方）"
-          },
+          "description": "指數函數（e 的 x 次方）",
           "howToType": "SHIFT ln"
         },
         {
           "symbol": "sin(",
-          "description": {
-            "en": "Sine trigonometric function",
-            "zh": "正弦三角函數"
-          },
+          "description": "正弦三角函數",
           "howToType": "sin"
         },
         {
           "symbol": "cos(",
-          "description": {
-            "en": "Cosine trigonometric function",
-            "zh": "餘弦三角函數"
-          },
+          "description": "餘弦三角函數",
           "howToType": "cos"
         },
         {
           "symbol": "tan(",
-          "description": {
-            "en": "Tangent trigonometric function",
-            "zh": "正切三角函數"
-          },
+          "description": "正切三角函數",
           "howToType": "tan"
         },
         {
           "symbol": "sin⁻¹(",
-          "description": {
-            "en": "Inverse sine trigonometric function",
-            "zh": "反正弦三角函數"
-          },
+          "description": "反正弦三角函數",
           "howToType": "SHIFT sin"
         },
         {
           "symbol": "cos⁻¹(",
-          "description": {
-            "en": "Inverse cosine trigonometric function",
-            "zh": "反餘弦三角函數"
-          },
+          "description": "反餘弦三角函數",
           "howToType": "SHIFT cos"
         },
         {
           "symbol": "tan⁻¹(",
-          "description": {
-            "en": "Inverse tangent trigonometric function",
-            "zh": "反正切三角函數"
-          },
+          "description": "反正切三角函數",
           "howToType": "SHIFT tan"
         },
         {
           "symbol": "Abs(",
-          "description": {
-            "en": "Absolute value function",
-            "zh": "絕對值函數"
-          },
+          "description": "絕對值函數",
           "howToType": "SHIFT )"
         },
         {
           "symbol": "Rnd(",
-          "description": {
-            "en": "Round calculation result according to decimal places specified by display format",
-            "zh": "根據由顯示形式指定的小數位數捨入計算結果"
-          },
+          "description": "根據由顯示形式指定的小數位數捨入計算結果",
           "howToType": "SHIFT 0"
         }
       ]
     },
     "variables_io": {
-      "name": {
-        "en": "Variables & I/O",
-        "zh": "變量和輸入輸出"
-      },
+      "name": "變量和輸入輸出",
       "symbols": [
         {
           "symbol": "A",
-          "description": {
-            "en": "Variable A",
-            "zh": "變量 A"
-          },
+          "description": "變量 A",
           "howToType": "ALPHA (-)"
         },
         {
           "symbol": "B",
-          "description": {
-            "en": "Variable B",
-            "zh": "變量 B"
-          },
+          "description": "變量 B",
           "howToType": "ALPHA °,,,"
         },
         {
           "symbol": "C",
-          "description": {
-            "en": "Variable C",
-            "zh": "變量 C"
-          },
+          "description": "變量 C",
           "howToType": "ALPHA hyp"
         },
         {
           "symbol": "D",
-          "description": {
-            "en": "Variable D",
-            "zh": "變量 D"
-          },
+          "description": "變量 D",
           "howToType": "ALPHA sin"
         },
         {
           "symbol": "X",
-          "description": {
-            "en": "Variable X",
-            "zh": "變量 X"
-          },
+          "description": "變量 X",
           "howToType": "ALPHA )"
         },
         {
           "symbol": "Y",
-          "description": {
-            "en": "Variable Y",
-            "zh": "變量 Y"
-          },
+          "description": "變量 Y",
           "howToType": "ALPHA ,"
         },
         {
           "symbol": "M",
-          "description": {
-            "en": "Variable M",
-            "zh": "變量 M"
-          },
+          "description": "變量 M",
           "howToType": "ALPHA M+"
         },
         {
           "symbol": "M⁺",
-          "description": {
-            "en": "Add expression value to independent memory register",
-            "zh": "將表達式的值加到獨立記憶器中"
-          },
+          "description": "將表達式的值加到獨立記憶器中",
           "howToType": "M+"
         },
         {
           "symbol": "M⁻",
-          "description": {
-            "en": "Subtract expression value from independent memory register",
-            "zh": "從獨立記憶器減去表達式的值"
-          },
+          "description": "從獨立記憶器減去表達式的值",
           "howToType": "SHIFT M+"
         },
         {
           "symbol": "Ans",
-          "description": {
-            "en": "The last evaluated result",
-            "zh": "最後一次計算結果"
-          },
+          "description": "最後一次計算結果",
           "howToType": "Ans"
         }
       ]
     },
     "random_statistics": {
-      "name": {
-        "en": "Random & Statistics",
-        "zh": "隨機數和統計"
-      },
+      "name": "隨機數和統計",
       "symbols": [
         {
           "symbol": "Ran#",
-          "description": {
-            "en": "Random integer generator (model-specific range)",
-            "zh": "隨機整數生成器（型號特定範圍）"
-          },
+          "description": "隨機整數生成器（型號特定範圍）",
           "howToType": "SHIFT ."
         },
         {
           "symbol": "DT",
-          "description": {
-            "en": "Input sample data sets",
-            "zh": "用於輸入樣本資料組"
-          },
-          "howToType": {
-            "en": "M+ (in SD or REG mode)",
-            "zh": "M+ (在 SD 或 REG 模式中)"
-          }
+          "description": "用於輸入樣本資料組",
+          "howToType": "M+ (在 SD 或 REG 模式中)"
         },
         {
           "symbol": "ClrStat",
-          "description": {
-            "en": "Clear all statistical sample data stored in memory",
-            "zh": "清除保存在記憶器中的所有統計樣本資料"
-          },
+          "description": "清除保存在記憶器中的所有統計樣本資料",
           "howToType": "SHIFT 9 (CLR) 1"
         },
         {
           "symbol": "ClrMemory",
-          "description": {
-            "en": "Clear all variables (A, B, C, D, X, Y, M) to zero",
-            "zh": "將所有變量 (A, B, C, D, X, Y, M) 清除為零"
-          },
+          "description": "將所有變量 (A, B, C, D, X, Y, M) 清除為零",
           "howToType": "SHIFT 9 (CLR) 1"
         },
         {
           "symbol": "∑x",
-          "description": {
-            "en": "Statistical register: sum of x-values",
-            "zh": "統計寄存器：x 值的總和"
-          },
+          "description": "統計寄存器：x 值的總和",
           "howToType": "SHIFT 1 (S-SUM) 2"
         },
         {
           "symbol": "∑y",
-          "description": {
-            "en": "Statistical register: sum of y-values",
-            "zh": "統計寄存器：y 值的總和"
-          },
+          "description": "統計寄存器：y 值的總和",
           "howToType": "SHIFT 1 (S-SUM) ▶ 2"
         },
         {
           "symbol": "n",
-          "description": {
-            "en": "Statistical register: number of data points",
-            "zh": "統計寄存器：數據點數量"
-          },
+          "description": "統計寄存器：數據點數量",
           "howToType": "SHIFT 1 (S-SUM) 3"
         },
         {
           "symbol": "maxX",
-          "description": {
-            "en": "Statistical register: maximum x-value",
-            "zh": "統計寄存器：最大 x 值"
-          },
+          "description": "統計寄存器：最大 x 值",
           "howToType": "SHIFT 2 (S-VAR) 2 (MINMAX) 2"
         },
         {
           "symbol": "maxY",
-          "description": {
-            "en": "Statistical register: maximum y-value",
-            "zh": "統計寄存器：最大 y 值"
-          },
+          "description": "統計寄存器：最大 y 值",
           "howToType": "SHIFT 2 (S-VAR) 2 (MINMAX) ▶ 2"
         }
       ]
     },
     "display_modes": {
-      "name": {
-        "en": "Display Modes",
-        "zh": "顯示模式"
-      },
+      "name": "顯示模式",
       "symbols": [
         {
           "symbol": "Fix",
-          "description": {
-            "en": "Set display mode to fixed decimal places (0-9)",
-            "zh": "固定輸出的計算結果的小數位數 (0-9)"
-          },
+          "description": "固定輸出的計算結果的小數位數 (0-9)",
           "howToType": "SHIFT MODE ▶ 1"
         },
         {
           "symbol": "Norm",
-          "description": {
-            "en": "Set display mode to Norm1 or Norm2",
-            "zh": "指定計算結果的輸出是使用 Norm1 還是使用 Norm2"
-          },
+          "description": "指定計算結果的輸出是使用 Norm1 還是使用 Norm2",
           "howToType": "SHIFT MODE ▶ 3"
         },
         {
           "symbol": "Deg",
-          "description": {
-            "en": "Set angle unit to degrees",
-            "zh": "設置角度單位為度"
-          },
-          "howToType": {
-            "en": "SHIFT MODE (SETUP) 1 (Deg)",
-            "zh": "SHIFT MODE (SETUP) 1 (Deg)"
-          }
+          "description": "設置角度單位為度",
+          "howToType": "SHIFT MODE (SETUP) 1 (Deg)"
         },
         {
           "symbol": "Rad",
-          "description": {
-            "en": "Set angle unit to radians",
-            "zh": "設置角度單位為弧度"
-          },
-          "howToType": {
-            "en": "SHIFT MODE (SETUP) 2 (Rad)",
-            "zh": "SHIFT MODE (SETUP) 2 (Rad)"
-          }
+          "description": "設置角度單位為弧度",
+          "howToType": "SHIFT MODE (SETUP) 2 (Rad)"
         },
         {
           "symbol": "Gra",
-          "description": {
-            "en": "Set angle unit to gradians",
-            "zh": "設置角度單位為百分度"
-          },
-          "howToType": {
-            "en": "SHIFT MODE (SETUP) 3 (Gra)",
-            "zh": "SHIFT MODE (SETUP) 3 (Gra)"
-          }
+          "description": "設置角度單位為百分度",
+          "howToType": "SHIFT MODE (SETUP) 3 (Gra)"
         },
         {
           "symbol": "Sci",
-          "description": {
-            "en": "Set display to scientific notation with fixed significant digits (1-10)",
-            "zh": "設置顯示為科學記數法，固定有效位數 (1-10)"
-          },
+          "description": "設置顯示為科學記數法，固定有效位數 (1-10)",
           "howToType": "SHIFT MODE ▶ 2"
         },
         {
           "symbol": "FreqOn",
-          "description": {
-            "en": "Turn on statistics frequency",
-            "zh": "打開統計頻率"
-          },
+          "description": "打開統計頻率",
           "howToType": "SHIFT MODE (SETUP) ◀ ◀ 1"
         },
         {
           "symbol": "FreqOff",
-          "description": {
-            "en": "Turn off statistics frequency",
-            "zh": "關閉統計頻率"
-          },
+          "description": "關閉統計頻率",
           "howToType": "SHIFT MODE (SETUP) ◀ ◀ 2"
         }
       ]
     },
     "constants": {
-      "name": {
-        "en": "Constants",
-        "zh": "常數"
-      },
+      "name": "常數",
       "symbols": [
         {
           "symbol": "π",
-          "description": {
-            "en": "Pi constant (3.14159265…)",
-            "zh": "圓周率常數 (3.14159265…)"
-          },
+          "description": "圓周率常數 (3.14159265…)",
           "howToType": "SHIFT EXP"
         },
         {
           "symbol": "E",
-          "description": {
-            "en": "Exponent notation symbol in scientific format (e.g., 1.23E+04)",
-            "zh": "科學記數法中的指數符號 (例如：1.23E+04)"
-          },
+          "description": "科學記數法中的指數符號 (例如：1.23E+04)",
           "howToType": "EXP"
         },
         {
           "symbol": "G",
-          "description": {
-            "en": "Physical constant: gravitational constant (6.672e-11)",
-            "zh": "物理常數：萬有引力常數 (6.672e-11)"
-          },
+          "description": "物理常數：萬有引力常數 (6.672e-11)",
           "howToType": "SHIFT 7 (CONST) ◀ 3"
         },
         {
           "symbol": "atm",
-          "description": {
-            "en": "Physical constant: one standard atmosphere (101325)",
-            "zh": "物理常數：1 大氣壓（壓力）"
-          },
+          "description": "物理常數：1 大氣壓（壓力）",
           "howToType": "SHIFT 7 (CONST) ◀ 4"
         },
         {
           "symbol": "t",
-          "description": {
-            "en": "Physical constant: convert between Celsius and Kelvin temperature scales (273.15)",
-            "zh": "物理常數：攝氏和開爾文溫度單位之間的轉換 (273.15)"
-          },
+          "description": "物理常數：攝氏和開爾文溫度單位之間的轉換 (273.15)",
           "howToType": "SHIFT 7 (CONST) ◀ 2"
         },
         {
           "symbol": "F",
-          "description": {
-            "en": "Physical constant: Faraday constant (96485.3365)",
-            "zh": "物理常數：法拉第常數 (96485.3365)"
-          },
+          "description": "物理常數：法拉第常數 (96485.3365)",
           "howToType": "SHIFT 7 (CONST) ◀ ◀ ◀ ◀ ◀ 2"
         },
         {
           "symbol": "σ",
-          "description": {
-            "en": "Physical constant: Stefan-Boltzmann constant (5.67e-8)",
-            "zh": "物理常數：斯特凡-玻爾茲曼常數 (5.67e-8)"
-          },
+          "description": "物理常數：斯特凡-玻爾茲曼常數 (5.67e-8)",
           "howToType": "SHIFT 7 (CONST) ◀ ◀ ◀ 3"
         },
         {
           "symbol": "Z₀",
-          "description": {
-            "en": "Physical constant: vacuum impedance (376.730313668)",
-            "zh": "物理常數：真空阻抗 (376.730313668)"
-          },
+          "description": "物理常數：真空阻抗 (376.730313668)",
           "howToType": "SHIFT 7 (CONST) ◀ 1"
         },
         {
           "symbol": "e",
-          "description": {
-            "en": "Elementary charge (the e in Yeαh)",
-            "zh": "基本電荷（Yeαh 中的 e）"
-          },
+          "description": "基本電荷（Yeαh 中的 e）",
           "howToType": "SHIFT 7 ◀ ◀ ◀ ◀ ◀ 3"
         },
         {
           "symbol": "α",
-          "description": {
-            "en": "Fine-structure constant",
-            "zh": "精細結構常數"
-          },
+          "description": "精細結構常數",
           "howToType": "SHIFT 7 ▶ ▶ 2"
         },
         {
           "symbol": "h",
-          "description": {
-            "en": "Planck constant",
-            "zh": "普朗克常數"
-          },
+          "description": "普朗克常數",
           "howToType": "SHIFT 7 ▶ 2"
         },
         {
           "symbol": "u",
-          "description": {
-            "en": "Atomic mass constant",
-            "zh": "原子質量常數"
-          },
+          "description": "原子質量常數",
           "howToType": "SHIFT 7 ▶ ▶ ▶ ▶ 1"
         },
         {
           "symbol": "k",
-          "description": {
-            "en": "Boltzmann constant",
-            "zh": "玻爾茲曼常數"
-          },
+          "description": "玻爾茲曼常數",
           "howToType": "SHIFT 7 ◀ ◀ ◀ ◀ 1"
         },
         {
           "symbol": "rₑ",
-          "description": {
-            "en": "Classical electron radius",
-            "zh": "經典電子半徑"
-          },
+          "description": "經典電子半徑",
           "howToType": "SHIFT 7 ▶ ▶ 3"
         }
       ]
     },
     "operators": {
-      "name": {
-        "en": "Basic Operators",
-        "zh": "基本運算符"
-      },
+      "name": "基本運算符",
       "symbols": [
         {
           "symbol": "+",
-          "description": {
-            "en": "Addition operator",
-            "zh": "加法運算符"
-          },
+          "description": "加法運算符",
           "howToType": "+"
         },
         {
           "symbol": "-",
-          "description": {
-            "en": "Subtraction operator or negative sign",
-            "zh": "減法運算符或負號"
-          },
+          "description": "減法運算符或負號",
           "howToType": "-"
         },
         {
           "symbol": "×",
-          "description": {
-            "en": "Multiplication operator",
-            "zh": "乘法運算符"
-          },
+          "description": "乘法運算符",
           "howToType": "×"
         },
         {
           "symbol": "÷",
-          "description": {
-            "en": "Division operator",
-            "zh": "除法運算符"
-          },
+          "description": "除法運算符",
           "howToType": "÷"
         },
         {
           "symbol": "(",
-          "description": {
-            "en": "Opening parenthesis for grouping",
-            "zh": "用於分組的左括號"
-          },
+          "description": "用於分組的左括號",
           "howToType": "("
         },
         {
           "symbol": ")",
-          "description": {
-            "en": "Closing parenthesis for grouping",
-            "zh": "用於分組的右括號"
-          },
+          "description": "用於分組的右括號",
           "howToType": ")"
         },
         {
           "symbol": ".",
-          "description": {
-            "en": "Decimal point",
-            "zh": "小數點"
-          },
+          "description": "小數點",
           "howToType": "."
         },
         {
           "symbol": ",",
-          "description": {
-            "en": "Comma, separates X and Y of sample data",
-            "zh": "逗號，分隔樣本數據的 X 和 Y"
-          },
+          "description": "逗號，分隔樣本數據的 X 和 Y",
           "howToType": ","
         },
         {
           "symbol": ";",
-          "description": {
-            "en": "Semicolon, frequency of sample data comes after semicolon",
-            "zh": "分號，樣本數據的頻率在分號後"
-          },
+          "description": "分號，樣本數據的頻率在分號後",
           "howToType": "SHIFT ,"
         },
         {
           "symbol": "▫",
-          "description": {
-            "en": "Degrees, minutes and seconds (°′″). Press the key directly below B.",
-            "zh": "度、分、秒（°′″）。按 B 正下方的鍵。"
-          },
+          "description": "度、分、秒（°′″）。按 B 正下方的鍵。",
           "howToType": "°,,,"
         }
       ]

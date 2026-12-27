@@ -1,16 +1,13 @@
 import React, { useState } from 'react';
-import { useLanguage } from '../contexts/LanguageContext';
 import { useDocumentTitle } from '../utils/useDocumentTitle';
 import symbolsData from '../data/symbols.json';
 import { formatCodeForDisplay } from '../utils/symbolFormatter';
 import './SymbolsPage.css';
 
 const SymbolsPage = () => {
-  const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState('all');
 
-  // Set document title for symbols page
-  useDocumentTitle(null, { en: 'Symbols', zh: '符號' });
+  useDocumentTitle('符號');
 
   const categories = symbolsData.categories;
 
@@ -21,7 +18,7 @@ const SymbolsPage = () => {
       if (selectedCategory === 'all' || selectedCategory === categoryKey) {
         filteredSymbols.push({
           categoryKey,
-          categoryName: t(category.name),
+          categoryName: category.name,
           symbols: category.symbols
         });
       }
@@ -42,11 +39,12 @@ const SymbolsPage = () => {
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="category-select"
+              aria-label="符號類別"
             >
-              <option value="all">{t({ en: 'All Categories', zh: '所有類別' })}</option>
+              <option value="all">所有類別</option>
               {Object.entries(categories).map(([key, category]) => (
                 <option key={key} value={key}>
-                  {t(category.name)}
+                  {category.name}
                 </option>
               ))}
             </select>
@@ -71,13 +69,13 @@ const SymbolsPage = () => {
                       </div>
                       <div className="symbol-info">
                         <p className="symbol-description">
-                          {t(symbol.description)}
+                          {symbol.description}
                         </p>
                         <div className="symbol-typing">
                           <code
                             className="typing-instruction"
                             dangerouslySetInnerHTML={{
-                              __html: formatCodeForDisplay(t(symbol.howToType))
+                              __html: formatCodeForDisplay(symbol.howToType)
                             }}
                           />
                         </div>
@@ -89,7 +87,7 @@ const SymbolsPage = () => {
             ))
           ) : (
             <div className="no-results">
-              <p>{t({ en: 'No symbols found in this category.', zh: '此類別中沒有找到符號。' })}</p>
+              <p>此類別沒有符號。</p>
             </div>
           )}
         </div>

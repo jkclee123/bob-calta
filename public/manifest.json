@@ -1,6 +1,8 @@
 {
   "short_name": "Bob's Calta",
   "name": "Bob's Calta",
+  "lang": "zh-Hant",
+  "description": "Casio fx-50FH II 計數機程式集",
   "icons": [
     {
       "src": "favicon.ico",

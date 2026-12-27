@@ -1,13 +1,7 @@
 {
   "id": "avalon",
-  "name": {
-    "en": "Avalon",
-    "zh": "阿瓦隆"
-  },
-  "description": {
-    "en": "Assistant program for The Resistance: Avalon board game. Functions include drawing character cards, a discussion timer, randomly selecting a leader, and playing quest cards.",
-    "zh": "桌遊阿瓦隆程式，功能包括抽角色牌、討論計時器、隨機選出領袖和出任務牌。"
-  },
+  "name": "阿瓦隆",
+  "description": "桌遊阿瓦隆程式，功能包括抽角色牌、討論計時器、隨機選出領袖和出任務牌。",
   "image": "/images/programs/avalon.png",
   "mode": "Comp",
   "memory": 302,
@@ -15,340 +9,168 @@
     {
       "code": "Lbl 0:Norm 2:60→M:?→M:",
       "bytes": 15,
-      "comment": {
-        "en": "Function Select Menu",
-        "zh": "功能選單"
-      }
+      "comment": "功能選單"
     },
     {
       "code": "Fix 0:M=0⇒Goto 2:M>5⇒Goto 1:M>0⇒Goto 8:",
       "bytes": 24,
-      "comment": {
-        "en": "Route to different function",
-        "zh": "根據輸入跳轉不同功能"
-      }
+      "comment": "根據輸入跳轉不同功能"
     },
     {
       "code": "-MRan#+.5◢",
       "bytes": 7,
-      "comment": {
-        "en": "Randomly select a leader",
-        "zh": "隨機選出領袖"
-      }
+      "comment": "隨機選出領袖"
     },
     {
       "code": "Lbl 1:50M→M:For 1→D To M:Next:Goto 0:",
       "bytes": 21,
-      "comment": {
-        "en": "Discussion Timer",
-        "zh": "討論計時器"
-      }
+      "comment": "討論計時器"
     },
     {
       "code": "Lbl 2:?→A:?→B:?→C:ClrStat:0DT:Lbl 3:A-n+1→Y:",
       "bytes": 31,
-      "comment": {
-        "en": "Draw Character Cards: Set up",
-        "zh": "抽角色牌：設定"
-      }
+      "comment": "抽角色牌：設定"
     },
     {
       "code": "Rnd(10³Ran#÷Rnd(10³÷Y-.5)+.5→D:D>Y⇒Goto 3:",
       "bytes": 29,
-      "comment": {
-        "en": "Draw Character Cards: Generate random number",
-        "zh": "抽角色牌：生成隨機數"
-      }
+      "comment": "抽角色牌：生成隨機數"
     },
     {
       "code": "∑x→M:-1→X:",
       "bytes": 9,
-      "comment": {
-        "en": "Draw Character Cards: Load \"Drawn Card Memory\"",
-        "zh": "抽角色牌：載入「已抽牌記憶」"
-      }
+      "comment": "抽角色牌：載入「已抽牌記憶」"
     },
     {
       "code": "While D:D-(M<1→D:10(M-(M≥1→M:X+1→X:WhileEnd:",
       "bytes": 32,
-      "comment": {
-        "en": "Draw Character Cards: Find actual card number",
-        "zh": "抽角色牌：找出實際牌號"
-      }
+      "comment": "抽角色牌：找出實際牌號"
     },
     {
       "code": "-Y◢₁₀^(-XDT:X-B→X:",
       "bytes": 14,
-      "comment": {
-        "en": "Draw Character Cards: Display number of remaining cards",
-        "zh": "抽角色牌：顯示剩餘牌數"
-      }
+      "comment": "抽角色牌：顯示剩餘牌數"
     },
     {
       "code": "If X≥0:Then (Gσσ)⁻¹(69-(68-X)(X< C→D:GσσD◢",
       "bytes": 34,
-      "comment": {
-        "en": "Draw Character Cards: Display good loyalty card",
-        "zh": "抽角色牌：顯示好人陣營角色"
-      }
+      "comment": "抽角色牌：顯示好人陣營角色"
     },
     {
       "code": "Else -X÷BA→D:BAD◢IfEnd:",
       "bytes": 15,
-      "comment": {
-        "en": "Draw Character Cards: Display evil loyalty card",
-        "zh": "抽角色牌：顯示壞人陣營角色"
-      }
+      "comment": "抽角色牌：顯示壞人陣營角色"
     },
     {
       "code": "Y>1⇒Goto 3:0→X:ClrStat:Goto 0:",
       "bytes": 16,
-      "comment": {
-        "en": "Draw Character Cards: End",
-        "zh": "抽角色牌：結束"
-      }
+      "comment": "抽角色牌：結束"
     },
     {
       "code": "Lbl 8:0→X:For -M→M To -1:",
       "bytes": 16,
-      "comment": {
-        "en": "Play Quest Cards: Set up",
-        "zh": "出任務牌：設定"
-      }
+      "comment": "出任務牌：設定"
     },
     {
       "code": "Lbl 9:M→D:?→D:D≠0⇒D≠1⇒Goto 9:X+D→X:Next:",
       "bytes": 30,
-      "comment": {
-        "en": "Play Quest Cards: Success/Failure",
-        "zh": "出任務牌：任務成功／失敗"
-      }
+      "comment": "出任務牌：任務成功／失敗"
     },
     {
       "code": "tFBσYZ₀◢X◢Goto 0",
       "bytes": 11,
-      "comment": {
-        "en": "Play Quest Cards: Display number of failure quest cards",
-        "zh": "出任務牌：顯示任務失敗牌數量"
-      }
+      "comment": "出任務牌：顯示任務失敗牌數量"
     }
   ],
-  "guide": {
-    "parameters": {
-      "en": [
-        "Function Select Menu:",
-        "- M: Function select variable",
-        "Character Drawing:",
-        "- A: Number of players",
-        "- B: Number of evil loyalty characters",
-        "- C: Number of good loyalty special characters",
-        "Play Quest Card:",
-        "- D: Quest card type (0: success, 1: failure)",
-        "- X: Number of failure quest cards"
-      ],
-      "zh": [
-        "功能選單：",
-        "- M: 功能選擇",
-        "抽角色牌：",
-        "- A: 玩家人數",
-        "- B: 壞人陣營角色人數",
-        "- C: 好人陣營特殊角色人數",
-        "出任務牌：",
-        "- D: 任務牌類型（0: 成功，1: 失敗）",
-        "- X: 任務失敗牌數量"
-      ]
-    },
-    "instructions": {
-      "en": [
-        "Randomly select a leader from K players: input -K to M",
-        "Time K seconds: input K to M",
-        "Play K quest cards: input K to M (K less than or equal to 5)",
-        "Draw character cards: input 0 to M"
-      ],
-      "zh": [
-        "從K個玩家中隨機選出領袖：M 輸入 -K",
-        "計時K秒：M 輸入 K",
-        "出K張任務牌：M 輸入 K（K小於或等於5）",
-        "抽角色牌：M 輸入 0"
-      ]
-    },
-    "examples": [
-      {
-        "title": {
-          "en": "Function 1 - Random Select Leader",
-          "zh": "功能1 - 隨機選出領袖"
-        },
-        "steps": [
-          {
-            "en": "Input -10 to M (random number from 1 to 10)",
-            "zh": "M 輸入 -10（隨機數1至10）"
-          },
-          {
-            "en": "Program displays: 7",
-            "zh": "程式顯示：7"
-          }
-        ]
-      },
-      {
-        "title": {
-          "en": "Function 2 - Discussion Timer",
-          "zh": "功能2 - 討論計時器"
-        },
-        "steps": [
-          {
-            "en": "Input 60 to M",
-            "zh": "M 輸入 60"
-          },
-          {
-            "en": "Timer counts down 60 seconds",
-            "zh": "計時器倒數60秒"
-          },
-          {
-            "en": "Program will display when timer reaches 0",
-            "zh": "當計時完畢，程式會重新顯示"
-          }
-        ]
-      },
-      {
-        "title": {
-          "en": "Function 3 - Play Quest Cards",
-          "zh": "功能3 - 出任務牌"
-        },
-        "steps": [
-          {
-            "en": "Input 5 to M (play 5 quest cards)",
-            "zh": "M 輸入 5（出5張任務牌）"
-          },
-          {
-            "en": "Input 0 to D to play success card",
-            "zh": "D 輸入 0 出任務成功牌"
-          },
-          {
-            "en": "Input 1 to D to play failure card",
-            "zh": "D 輸入 1 出任務失敗牌"
-          },
-          {
-            "en": "Program displays 1 in X, there is 1 failure card played",
-            "zh": "程式顯示X為1，有1張任務失敗牌"
-          }
-        ]
-      },
-      {
-        "title": {
-          "en": "Function 4 - Draw Character Cards",
-          "zh": "功能4 - 抽角色牌"
-        },
-        "steps": [
-          {
-            "en": "Input 0 to M",
-            "zh": "M 輸入 0"
-          },
-          {
-            "en": "Input 10 to A (10 players)",
-            "zh": "A 輸入 10（10個玩家）"
-          },
-          {
-            "en": "Input 3 to B (3 evil loyalty characters)",
-            "zh": "B 輸入 3（3個壞人陣營角色）"
-          },
-          {
-            "en": "Input 2 to C (2 good loyalty special characters)",
-            "zh": "C 輸入 2（2個好人陣營特殊角色）"
-          },
-          {
-            "en": "Program displays GσσD 1 (good loyalty character 1)",
-            "zh": "程式顯示GσσD 1（好人陣營角色1）"
-          },
-          {
-            "en": "Program displays GσσD 69 (good loyalty ordinary villager)",
-            "zh": "程式顯示GσσD 69（好人陣營平民）"
-          },
-          {
-            "en": "Program displays BAD 2 (evil loyalty character 2)",
-            "zh": "程式顯示BAD 2（壞人陣營角色2）"
-          }
-        ]
-      }
-    ]
-  },
-  "analysis": [
+  "usage": [
     {
-      "title": {
-        "en": "Draw character cards without replacement",
-        "zh": "不重複抽角色牌"
-      },
-      "problem": {
-        "en": "Casio Fx-50FH II do not have data structures like list, set or map to store drawn cards.",
-        "zh": "Casio Fx-50FH II 沒有列表、集合或映射等數據結構來儲存已抽出的角色牌。"
-      },
-      "solution": {
-        "en": "Use decimal places to store drawn cards",
-        "zh": "用小數點位置儲存已抽出的牌。"
-      },
-      "steps": [
+      "title": "十人開局，逐位派角色",
+      "blocks": [
         {
-          "title": {
-            "en": "Example: 10 players",
-            "zh": "例子：10個玩家"
-          },
-          "explanation": {
-            "en": "We first get a random number from 1 to 10, for example 3.",
-            "zh": "我們首先從1到10獲得隨機數，例如3。"
-          }
+          "steps": [
+            "先約定角色編號。例如壞人 1 至 3 各代表一個角色，好人 1 至 2 各代表一個特殊角色。",
+            "在選單 M 輸入 `0` 抽角色牌，然後依次在 A 輸入 `10`、在 B 輸入 `3`、在 C 輸入 `2`。這局有 3 個壞人、2 個特殊好人和 5 個平民。",
+            "每位玩家先看牌數提示。第一位會見到 −10，表示抽這張之前有 10 張牌。按下執行鍵看自己的角色，再按一次交給下一位。派完會回到選單。"
+          ]
         },
         {
-          "formula": "0.0010000000",
-          "title": {
-            "en": "The nth 0 in \"Drawn Card Memory\"",
-            "zh": "「已抽牌記憶」的第n個0"
-          },
-          "explanation": {
-            "en": "The 3rd 0 in \"Drawn Card Memory\" is in the 3rd decimal place, so the card number is 3. Update the 3rd 0 to 1.",
-            "zh": "「已抽牌記憶」的第3個0在第3個小數位，所以牌號是3。更新第3個小數位為1。"
-          }
-        },
-        {
-          "title": {
-            "en": "Second run",
-            "zh": "第二次抽牌"
-          },
-          "explanation": {
-            "en": "In second run, we get a random number from 1 to 9, because there are 9 zeros left. For example we get 4.",
-            "zh": "在第二次抽牌時，我們從1到9獲得一個隨機數，因為還有9個零，例如我們得到4。"
-          }
-        },
-        {
-          "formula": "0.0010100000",
-          "title": {
-            "en": "The nth 0 in \"Drawn Card Memory\"",
-            "zh": "「已抽牌記憶」的第n個0"
-          },
-          "explanation": {
-            "en": "Now the 4th 0 in \"Drawn Card Memory\" is actually in position 5, so the card number is 5. Update the 5th 0 to 1.",
-            "zh": "「已抽牌記憶」的第4個0實際上是第5個小數位，所以牌號是5。更新第5個小數位為1。"
-          }
-        },
-        {
-          "title": {
-            "en": "Last run",
-            "zh": "最後一次抽牌"
-          },
-          "formula": "0.1111110111",
-          "explanation": {
-            "en": "Thus, the last random number must be 1, which is the 1st 0, in this example in the 7th decimal place, so the card number is 7",
-            "zh": "如此類推，最後的隨機數必為1，即第1個零，在這例子中在第7個小數位，所以牌號是7。"
-          }
-        },
-        {
-          "title": {
-            "en": "Performance discussion",
-            "zh": "性能討論"
-          },
-          "explanation": {
-            "en": "Unlike the implementation in Poker Dealer, this implementation does not incur colision, providing a more consistent performance.",
-            "zh": "有別於啤牌機，這個方法不會發生出現隨機數碰撞，能提供更穩定的性能。"
+          "table": {
+            "headers": [
+              "可能顯示",
+              "角色"
+            ],
+            "rows": [
+              [
+                "`GσσD 1`",
+                "好人陣營的特殊角色 1"
+              ],
+              [
+                "`GσσD 69`",
+                "好人陣營的平民"
+              ],
+              [
+                "`BAD 2`",
+                "壞人陣營的角色 2"
+              ]
+            ]
           }
         }
+      ]
+    },
+    {
+      "title": "選領袖、計時和收任務牌",
+      "blocks": [
+        {
+          "table": {
+            "headers": [
+              "想做甚麼",
+              "在選單 M 怎樣輸入"
+            ],
+            "rows": [
+              [
+                "從 10 人中選出首任領袖",
+                "先按座位編好 1 至 10 號，再輸入 `-10`。若顯示 7，就由 7 號做領袖。"
+              ],
+              [
+                "留約 60 秒討論",
+                "輸入 `60`，或直接確認預設值。大於 5 的正整數會啟動延時，完成後回到選單。"
+              ],
+              [
+                "收 5 張任務牌",
+                "輸入 `5`。這個模式接受 1 至 5 人，每人輪流在 D 輸入 `0` 代表成功，或 `1` 代表失敗。"
+              ]
+            ]
+          }
+        },
+        "例如五位隊員各自輸入 `0`、`1`、`0`、`0`、`0`，最後會顯示 1 張失敗牌。再按執行鍵回到選單。",
+        {
+          "note": "討論計時靠空循環估算時間，畫面沒有逐秒倒數。抽角色前請先備份需要保留的統計資料，程式會清除舊資料。"
+        }
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "title": "抽走第 3 張後，下一次怎樣避開它？",
+      "blocks": [
+        "程式用統計總和 ∑x 記住已抽的牌。個位代表第 1 張，十分位代表第 2 張，百分位代表第 3 張，如此類推。0 代表仍在牌堆，1 代表已抽走。",
+        {
+          "steps": [
+            "10 張牌都在時，假設抽中第 3 張可用牌。程式在百分位記下 1，記錄變成 `0.01`。",
+            "剩下 9 張時，假設抽中第 4 張可用牌。由個位開始數，跳過已抽走的第 3 張，餘下的第 4 張就是原來的第 5 張。記錄變成 `0.0101`。",
+            "程式把實際牌位按壞人、特殊好人和平民的分配轉成角色顯示。幾張平民牌可以顯示同一個 69，但各有自己的牌位。"
+          ]
+        },
+        {
+          "code": "While D:D-(M<1→D:10(M-(M≥1→M:X+1→X:WhileEnd:",
+          "explanation": "循環逐位讀取記錄，遇到可用牌才把 D 減 1。D 減到 0 時，X 就是牌位編號減 1。例如抽到第 3 張，X 是 2，程式便把 10⁻² 加入統計總和。"
+        }
+      ]
+    },
+    {
+      "title": "任務結果為甚麼只顯示一個數字？",
+      "blocks": [
+        "每張成功牌加 0，每張失敗牌加 1。程式把各人的輸入加到 X，所以五張牌中只有一張失敗時，最後只需顯示 X 的值 1。其他輸入會要求重新出牌。"
       ]
     }
   ]
